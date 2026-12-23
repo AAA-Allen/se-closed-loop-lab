@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "repo": "pytest-dev/pytest",
+  "dependency_files": [
+    "pyproject.toml",
+    "uv.lock",
+    "tox.ini"
+  ],
+  "obligations": [
+    {
+      "id": "PYTEST_CORE_TESTS",
+      "title": "pytest core regression suite",
+      "description": "Source: tox.ini default testenv on pytest-dev/pytest main. Verifies runtime code and test changes.",
+      "triggers": [
+        "src/**",
+        "testing/**",
+        "pyproject.toml",
+        "tox.ini",
+        "uv.lock"
+      ],
+      "always": false,
+      "parser": "pytest",
+      "require_nonzero_tests": true,
+      "command": [
+        "$PYTHON",
+        "-m",
+        "pytest",
+        "-q"
+      ]
+    },
+    {
+      "id": "PYTEST_DOCTESTS",
+      "title": "pytest doctest suite",
+      "description": "Source: tox.ini doctesting env on pytest-dev/pytest main. Covers executable examples in src and doc.",
+      "triggers": [
+        "src/**",
+        "doc/**",
+        "pyproject.toml"
+      ],
+      "always": false,
+      "parser": "pytest",
+      "require_nonzero_tests": true,
+      "command": [
+        "$PYTHON",
+        "-m",
+        "pytest",
+        "--doctest-modules",
+        "src"
+      ]
+    },
+    {
+      "id": "PYTEST_MIN_PYTHON_COMPAT",
+      "title": "Minimum supported Python (3.10) compatibility",
+      "description": "Source: pyproject.toml requires-python >=3.10 & tox.ini py310 env.",
+      "triggers": [
+        "pyproject.toml",
+        "tox.ini",
+        "uv.lock",
+        "src/_pytest/compat.py"
+      ],
+      "always": false,
+      "parser": "exit_code",
+      "require_nonzero_tests": false,
+      "command": [
+        "tox",
+        "-e",
+        "py310"
+      ]
+    },
+    {
+      "id": "PYTEST_LINTING",
+      "title": "Linting and workflow config check",
+      "description": "Source: tox.ini linting env on pytest-dev/pytest main.",
+      "triggers": [
+        "src/**",
+        "testing/**",
+        "scripts/**",
+        ".github/workflows/**"
+      ],
+      "always": false,
+      "parser": "exit_code",
+      "require_nonzero_tests": false,
+      "command": [
+        "tox",
+        "-e",
+        "linting"
+      ]
+    }
+  ]
+}

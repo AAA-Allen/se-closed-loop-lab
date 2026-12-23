@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "repo": "huggingface/huggingface_hub",
+  "dependency_files": [
+    "pyproject.toml",
+    "setup.py"
+  ],
+  "obligations": [
+    {
+      "id": "HF_BASE_IMPORT_CHECK",
+      "title": "Base-only public import check",
+      "description": "Source: .github/workflows/python-tests.yml check-imports job on main. Catches missing base dependencies.",
+      "triggers": [
+        "src/**",
+        "pyproject.toml",
+        "setup.py"
+      ],
+      "always": false,
+      "parser": "exit_code",
+      "require_nonzero_tests": false,
+      "command": [
+        "$PYTHON",
+        "utils/check_imports.py"
+      ]
+    },
+    {
+      "id": "HF_STATIC_AND_ALL_EXPORTS",
+      "title": "Public __all__ export & lazy-import parity",
+      "description": "Source: .github/workflows/python-quality.yml on main.",
+      "triggers": [
+        "src/huggingface_hub/__init__.py",
+        "src/huggingface_hub/**"
+      ],
+      "always": false,
+      "parser": "exit_code",
+      "require_nonzero_tests": false,
+      "command": [
+        "$PYTHON",
+        "utils/check_all_variable.py"
+      ]
+    },
+    {
+      "id": "HF_INFERENCE_CONTRACT_CHECK",
+      "title": "Inference client input-parameter contract check",
+      "description": "Source: .github/workflows/python-quality.yml on main.",
+      "triggers": [
+        "src/huggingface_hub/inference/**",
+        "utils/check_inference_input_params.py",
+        "utils/check_task_parameters.py"
+      ],
+      "always": false,
+      "parser": "exit_code",
+      "require_nonzero_tests": false,
+      "command": [
+        "$PYTHON",
+        "utils/check_inference_input_params.py"
+      ]
+    },
+    {
+      "id": "HF_CLI_REFERENCE_SYNC",
+      "title": "CLI reference documentation sync check",
+      "description": "Source: .github/workflows/python-quality.yml on main.",
+      "triggers": [
+        "src/huggingface_hub/cli/**",
+        "docs/**"
+      ],
+      "always": false,
+      "parser": "exit_code",
+      "require_nonzero_tests": false,
+      "command": [
+        "$PYTHON",
+        "utils/generate_cli_reference.py",
+        "--verbose"
+      ]
+    },
+    {
+      "id": "HF_TYPECHECK_MYPY",
+      "title": "Full package mypy typecheck",
+      "description": "Source: .github/workflows/python-quality.yml on main.",
+      "triggers": [
+        "src/**",
+        "pyproject.toml"
+      ],
+      "always": false,
+      "parser": "exit_code",
+      "require_nonzero_tests": false,
+      "command": [
+        "$PYTHON",
+        "-m",
+        "mypy",
+        "src"
+      ]
+    }
+  ]
+}
