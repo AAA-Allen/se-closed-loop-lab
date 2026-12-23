@@ -18,11 +18,18 @@ import os
 import pathlib
 import subprocess
 import threading
-import tomllib
 import urllib.error
 import urllib.request
 from dataclasses import asdict, dataclass, field
 from typing import Any
+
+try:
+    import tomllib as _tomllib  # Python 3.11+
+except ModuleNotFoundError:  # pragma: no cover - Python 3.10 fallback
+    try:
+        import tomli as _tomllib  # type: ignore[no-redef]
+    except ModuleNotFoundError:
+        _tomllib = None  # type: ignore[assignment]
 
 MCP_PROTOCOL_VERSION = "2024-11-05"
 ALLOWLIST_KEYS = ("enabled_tools", "allowed_tools")
@@ -377,10 +384,15 @@ def _extract_host_server_entries(cfg_path: pathlib.Path, server_name: str | None
     if not cfg_path.exists():
         return None, f"Host config file does not exist: {cfg_path}"
     suffix = cfg_path.suffix.lower()
+    parse_errors: tuple[type[BaseException], ...] = (OSError, ValueError)
+    if _tomllib is not None:
+        parse_errors = (OSError, ValueError, _tomllib.TOMLDecodeError)
     try:
         raw = cfg_path.read_text(encoding="utf-8-sig")
         if suffix == ".toml":
-            data = tomllib.loads(raw)
+            if _tomllib is None:
+                return None, "Python <3.11 requires `tomli` to parse .toml host configs (`pip install tomli`)."
+            data = _tomllib.loads(raw)
             servers = data.get("mcp_servers")
         elif suffix == ".json":
             data = json.loads(raw)
@@ -390,14 +402,14 @@ def _extract_host_server_entries(cfg_path: pathlib.Path, server_name: str | None
                 servers = data["mcp_servers"]
             elif isinstance(data.get("servers"), dict):
                 servers = data["servers"]
-            elif any(k in data for k in (*ALLOWLIST_KEYS, *DENYLIST_KEYS)):
+            elif any(k in data for k in (*ALLOWLIST_KEYS, *DENYLIST_KEYS, "enabled", "disabled")):
                 key = server_name or cfg_path.stem
                 servers = {key: data}
             else:
                 servers = {}
         else:
             return None, f"Unsupported host config format (expected .toml or .json): {cfg_path.name}"
-    except (OSError, ValueError, tomllib.TOMLDecodeError) as exc:
+    except parse_errors as exc:
         return None, f"Failed to parse host config {cfg_path.name}: {exc}"
 
     if not isinstance(servers, dict):
@@ -486,6 +498,18 @@ def _check_live_schema_sanity(tools: list[dict[str, Any]]) -> tuple[dict[str, di
     return by_name, findings
 
 
+def _type_set(raw_type: Any) -> set[str] | None:
+    if isinstance(raw_type, str):
+        return {raw_type}
+    if isinstance(raw_type, list) and all(isinstance(x, str) for x in raw_type):
+        return set(raw_type)
+    return None
+
+
+def _canonical_json_value(val: Any) -> str:
+    return json.dumps(val, sort_keys=True, ensure_ascii=False)
+
+
 def _check_contract_diff(
     live_by_name: dict[str, dict[str, Any]],
     contract_tools: list[dict[str, Any]],
@@ -537,17 +561,74 @@ def _check_contract_diff(
                 )
             )
         for common in sorted(set(old_props) & set(new_props)):
-            old_t = old_props[common].get("type") if isinstance(old_props[common], dict) else None
-            new_t = new_props[common].get("type") if isinstance(new_props[common], dict) else None
-            if old_t is not None and new_t is not None and old_t != new_t:
+            op = old_props[common] if isinstance(old_props[common], dict) else {}
+            np = new_props[common] if isinstance(new_props[common], dict) else {}
+            old_ts = _type_set(op.get("type"))
+            new_ts = _type_set(np.get("type"))
+            if old_ts is not None and new_ts is not None and not old_ts.issubset(new_ts):
+                old_t = op.get("type")
+                new_t = np.get("type")
                 findings.append(
                     WiringFinding(
                         code="CONTRACT_PARAM_TYPE_CHANGED",
                         severity="error",
                         source="contract",
                         target=f"{name}.{common}",
-                        message=f"Tool '{name}' parameter '{common}' changed type from {old_t!r} to {new_t!r}.",
+                        message=f"Tool '{name}' parameter '{common}' narrowed/changed type from {old_t!r} to {new_t!r}.",
                         evidence={"old_type": old_t, "new_type": new_t},
+                    )
+                )
+
+            old_enum = op.get("enum")
+            new_enum = np.get("enum")
+            if isinstance(old_enum, list):
+                if isinstance(new_enum, list):
+                    old_map = {_canonical_json_value(v): v for v in old_enum}
+                    new_keys = {_canonical_json_value(v) for v in new_enum}
+                    removed_keys = sorted(set(old_map) - new_keys)
+                    if removed_keys:
+                        removed_vals = [old_map[k] for k in removed_keys]
+                        findings.append(
+                            WiringFinding(
+                                code="CONTRACT_ENUM_VALUE_REMOVED",
+                                severity="error",
+                                source="contract",
+                                target=f"{name}.{common}",
+                                message=(
+                                    f"Tool '{name}' parameter '{common}' removed enum value(s) "
+                                    f"{removed_vals!r} (breaking change)."
+                                ),
+                                evidence={"removed": removed_vals, "new_enum": new_enum},
+                            )
+                        )
+            elif isinstance(new_enum, list):
+                findings.append(
+                    WiringFinding(
+                        code="CONTRACT_ENUM_ADDED",
+                        severity="warning",
+                        source="contract",
+                        target=f"{name}.{common}",
+                        message=f"Tool '{name}' parameter '{common}' restricted values to enum {new_enum!r}.",
+                        evidence={"new_enum": new_enum},
+                    )
+                )
+
+            has_old_const = "const" in op
+            has_new_const = "const" in np
+            if (has_new_const and not has_old_const) or (
+                has_old_const and has_new_const and _canonical_json_value(op["const"]) != _canonical_json_value(np["const"])
+            ):
+                findings.append(
+                    WiringFinding(
+                        code="CONTRACT_CONST_CHANGED",
+                        severity="error",
+                        source="contract",
+                        target=f"{name}.{common}",
+                        message=(
+                            f"Tool '{name}' parameter '{common}' changed/added `const` constraint "
+                            f"({op.get('const')!r} -> {np.get('const')!r})."
+                        ),
+                        evidence={"old_const": op.get("const"), "new_const": np.get("const")},
                     )
                 )
         if old_s.get("additionalProperties") is not False and new_s.get("additionalProperties") is False:
@@ -580,6 +661,8 @@ def _check_host_configs(
     contract_names: set[str],
     host_configs: list[pathlib.Path],
     server_name: str | None,
+    *,
+    strict: bool = False,
 ) -> list[WiringFinding]:
     findings: list[WiringFinding] = []
     for cfg_path in host_configs:
@@ -601,11 +684,11 @@ def _check_host_configs(
                 findings.append(
                     WiringFinding(
                         code="HOST_MISSING_SERVER",
-                        severity="warning",
+                        severity="error" if strict else "warning",
                         source="host",
                         target=server_name,
                         message=f"Server '{server_name}' is not declared in {cfg_path.name}.",
-                        evidence={"host_config": str(cfg_path)},
+                        evidence={"host_config": str(cfg_path), "strict": strict},
                     )
                 )
                 continue
@@ -628,6 +711,25 @@ def _check_host_configs(
             continue
 
         for sname, scfg in target_entries:
+            if scfg.get("enabled") is False or scfg.get("disabled") is True:
+                findings.append(
+                    WiringFinding(
+                        code="HOST_SERVER_DISABLED",
+                        severity="error",
+                        source="host",
+                        target=sname,
+                        message=(
+                            f"Server '{sname}' is explicitly disabled in {cfg_path.name} "
+                            "(enabled=false or disabled=true)."
+                        ),
+                        evidence={
+                            "host_config": str(cfg_path),
+                            "server": sname,
+                            "enabled": scfg.get("enabled"),
+                            "disabled": scfg.get("disabled"),
+                        },
+                    )
+                )
             allow_key = next((k for k in ALLOWLIST_KEYS if isinstance(scfg.get(k), list)), None)
             if allow_key is not None:
                 allowed = {str(x) for x in scfg[allow_key]}
@@ -686,6 +788,7 @@ def audit_mcp_wiring(
     host_configs: list[pathlib.Path] | None = None,
     server_name: str | None = None,
     contract_path: pathlib.Path | None = None,
+    strict: bool = False,
 ) -> WiringReport:
     """Run deterministic 3-way parity checks against live tools, host configs, and contract."""
     live_by_name, findings = _check_live_schema_sanity(live_tools)
@@ -698,7 +801,9 @@ def audit_mcp_wiring(
 
     cfgs = [pathlib.Path(p) for p in (host_configs or [])]
     if cfgs:
-        findings.extend(_check_host_configs(set(live_by_name), contract_names, cfgs, server_name))
+        findings.extend(
+            _check_host_configs(set(live_by_name), contract_names, cfgs, server_name, strict=strict)
+        )
 
     return WiringReport(
         server_name=server_name,

@@ -78,6 +78,7 @@ def main(argv: list[str] | None = None) -> None:
     p_wire.add_argument("--write-snapshot", default=None, type=pathlib.Path, help="Write normalized live snapshot JSON")
     p_wire.add_argument("--cwd", default=None, type=pathlib.Path, help="Working directory for live MCP server")
     p_wire.add_argument("--timeout", default=15.0, type=float, help="Per-request RPC timeout in seconds")
+    p_wire.add_argument("--strict", action="store_true", help="Escalate missing host server declarations to errors")
     p_wire.add_argument("--format", default="json", choices=["json", "text", "github"])
     p_wire.add_argument("command", nargs=argparse.REMAINDER, help="Live MCP server command after `--`")
 
@@ -135,6 +136,7 @@ def main(argv: list[str] | None = None) -> None:
                 host_configs=args.host,
                 server_name=args.server,
                 contract_path=args.contract,
+                strict=args.strict,
             )
         except WiringRuntimeError as exc:
             print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)

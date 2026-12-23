@@ -7,11 +7,13 @@ Zero runtime dependencies. Pure Python 3.10+ stdlib. Works identically for **Typ
 | Source | Error / Warning Code | Meaning |
 | :--- | :--- | :--- |
 | Live Schema | `INVALID_TOOL_NAME`, `DUPLICATE_TOOL_NAME`, `INVALID_INPUT_SCHEMA` | Malformed tool entry, duplicate name, or `required` referencing missing property |
+| Host Config | `HOST_SERVER_DISABLED` | Server is explicitly disabled (`enabled=false` or `disabled=true`) — always fails |
+| Host Config | `HOST_MISSING_SERVER` | Declared `--server` is absent from host config (`warning` by default; `error` with `--strict`) |
 | Host Allowlist | `HOST_MISSING_TOOL` | Live server exposes a tool missing from explicit `enabled_tools` / `allowed_tools` |
 | Host Allowlist | `HOST_STALE_ALLOWLIST_TOOL` | Allowlist references a dead/renamed/typo tool not exposed by live server |
 | Host Denylist | `HOST_DISABLED_CONTRACT_TOOL` | A tool promised by `contract.json` is explicitly disabled in `disabled_tools` / `disallowed_tools` |
-| Contract Diff | `CONTRACT_MISSING_TOOL`, `CONTRACT_REQUIRED_PARAM_ADDED`, `CONTRACT_PARAM_REMOVED`, `CONTRACT_PARAM_TYPE_CHANGED` | Breaking schema/tool changes vs frozen `contract.json` |
-| Contract Diff | `CONTRACT_EXTRA_TOOL`, `CONTRACT_ADDITIONAL_PROPERTIES_TIGHTENED` | Warnings only (do not fail CI) |
+| Contract Diff | `CONTRACT_MISSING_TOOL`, `CONTRACT_REQUIRED_PARAM_ADDED`, `CONTRACT_PARAM_REMOVED`, `CONTRACT_PARAM_TYPE_CHANGED`, `CONTRACT_ENUM_VALUE_REMOVED`, `CONTRACT_CONST_CHANGED` | Breaking schema/tool changes vs frozen `contract.json` (including union-type narrowing and removed enum values) |
+| Contract Diff | `CONTRACT_EXTRA_TOOL`, `CONTRACT_ENUM_ADDED`, `CONTRACT_ADDITIONAL_PROPERTIES_TIGHTENED` | Warnings only (do not fail CI) |
 
 No allowlist configured on a host entry means "allow all tools" and produces **zero false positives**. Adding optional parameters is backward-compatible and produces **zero errors**.
 

@@ -1,0 +1,39 @@
+{
+  "ticket_id": "dogfood-002",
+  "task_kind": "BUGFIX",
+  "target_repo": "AAA-Allen/se-closed-loop-lab",
+  "base_sha": "70d1d02",
+  "source": "independent_audit_fault_injection",
+  "defects": [
+    {
+      "id": "MW-1",
+      "area": "host_config",
+      "issue": "Entire target MCP server missing from host config only emitted warning (PASS / exit 0).",
+      "expected": "Under --strict, HOST_MISSING_SERVER escalates to error and exits 1; default remains warning."
+    },
+    {
+      "id": "MW-2",
+      "area": "host_config",
+      "issue": "Server configured with enabled=false (or disabled=true) silently passed.",
+      "expected": "Always emit HOST_SERVER_DISABLED (error, exit 1) regardless of --strict."
+    },
+    {
+      "id": "MW-3",
+      "area": "contract_diff",
+      "issue": "Removing an enum value (e.g. edition removing 'region'), tightening enum/const, or narrowing union type silently passed.",
+      "expected": "Emit CONTRACT_ENUM_VALUE_REMOVED (error), CONTRACT_CONST_CHANGED (error), CONTRACT_ENUM_ADDED (warning), and union-type narrowing as CONTRACT_PARAM_TYPE_CHANGED (error); additive enum values stay clean."
+    },
+    {
+      "id": "MW-4",
+      "area": "python_compat",
+      "issue": "pyproject.toml declared requires-python >=3.10 but mcp_wiring.py and probes.py unconditionally imported stdlib tomllib (3.11+).",
+      "expected": "Use tomli fallback via PEP 508 conditional dependency on Python <3.11, avoid crashing on import if neither is present, and run CI on Python 3.10 as well as 3.12."
+    }
+  ],
+  "required_evidence_before_merge": [
+    "Fault-injection unit tests for MW-1, MW-2, MW-3, MW-4 (including mocked missing tomllib)",
+    "Live read-only verification against flow-controller + real Codex config.toml still PASS (exit 0)",
+    "GitHub Actions CI matrix green on Python 3.10 and Python 3.12 (0 skipped on verify-extras)",
+    "Honest receipt answering the 3 meta-questions on evidence selection, autonomy, and dogfood-001 reuse"
+  ]
+}

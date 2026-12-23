@@ -322,3 +322,100 @@ def test_cli_invalid_header_returns_exit_2() -> None:
         check=False,
     )
     assert proc.returncode == 2
+
+
+def test_missing_server_warns_by_default_and_blocks_under_strict(tmp_path: pathlib.Path) -> None:
+    cfg = tmp_path / "config.toml"
+    cfg.write_text('[mcp_servers.other]\nenabled_tools = ["x"]\n', encoding="utf-8")
+
+    r_default = audit_mcp_wiring(_sample_tools(), host_configs=[cfg], server_name="flow", strict=False)
+    assert r_default.ok
+    assert any(f.code == "HOST_MISSING_SERVER" and f.severity == "warning" for f in r_default.findings)
+
+    r_strict = audit_mcp_wiring(_sample_tools(), host_configs=[cfg], server_name="flow", strict=True)
+    assert not r_strict.ok
+    assert any(f.code == "HOST_MISSING_SERVER" and f.severity == "error" for f in r_strict.findings)
+
+
+def test_disabled_server_always_fails_without_strict(tmp_path: pathlib.Path) -> None:
+    cfg_toml = tmp_path / "codex.toml"
+    cfg_toml.write_text('[mcp_servers.flow]\nenabled = false\n', encoding="utf-8")
+    r_toml = audit_mcp_wiring(_sample_tools(), host_configs=[cfg_toml], server_name="flow", strict=False)
+    assert not r_toml.ok
+    assert any(f.code == "HOST_SERVER_DISABLED" and f.target == "flow" for f in r_toml.findings)
+
+    cfg_json = tmp_path / "mcp.json"
+    cfg_json.write_text(json.dumps({"mcpServers": {"flow": {"disabled": True}}}), encoding="utf-8")
+    r_json = audit_mcp_wiring(_sample_tools(), host_configs=[cfg_json], server_name="flow", strict=False)
+    assert not r_json.ok
+    assert any(f.code == "HOST_SERVER_DISABLED" and f.target == "flow" for f in r_json.findings)
+
+
+def test_contract_diff_catches_enum_removal_const_change_and_union_narrowing(tmp_path: pathlib.Path) -> None:
+    base = [
+        {
+            "name": "query_env",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "edition": {"type": "string", "enum": ["global", "region", "local"]},
+                    "mode": {"type": ["string", "null"]},
+                    "version": {"type": "string", "const": "v1"},
+                    "free": {"type": "string"},
+                },
+            },
+        }
+    ]
+    snap = tmp_path / "contract.json"
+    write_contract_snapshot(snap, base, server_name="flow")
+
+    # Additive enum value -> PASS with zero errors
+    additive = [
+        {
+            "name": "query_env",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "edition": {"type": "string", "enum": ["global", "region", "local", "edge"]},
+                    "mode": {"type": ["string", "null"]},
+                    "version": {"type": "string", "const": "v1"},
+                    "free": {"type": "string"},
+                },
+            },
+        }
+    ]
+    assert audit_mcp_wiring(additive, contract_path=snap).ok
+
+    # Breaking: remove 'region', narrow ['string', 'null'] -> 'string', change const, add enum on 'free'
+    broken = [
+        {
+            "name": "query_env",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "edition": {"type": "string", "enum": ["global", "local"]},
+                    "mode": {"type": "string"},
+                    "version": {"type": "string", "const": "v2"},
+                    "free": {"type": "string", "enum": ["a", "b"]},
+                },
+            },
+        }
+    ]
+    rep = audit_mcp_wiring(broken, contract_path=snap)
+    assert not rep.ok
+    codes = {f.code for f in rep.findings}
+    assert "CONTRACT_ENUM_VALUE_REMOVED" in codes
+    assert "CONTRACT_PARAM_TYPE_CHANGED" in codes
+    assert "CONTRACT_CONST_CHANGED" in codes
+    assert "CONTRACT_ENUM_ADDED" in codes
+
+
+def test_python310_missing_tomllib_fails_gracefully(tmp_path: pathlib.Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import se_loop.mcp_wiring as mw
+
+    cfg = tmp_path / "config.toml"
+    cfg.write_text('[mcp_servers.demo]\nenabled_tools = ["search_docs", "get_item"]\n', encoding="utf-8")
+    monkeypatch.setattr(mw, "_tomllib", None)
+    rep = audit_mcp_wiring(_sample_tools(), host_configs=[cfg], server_name="demo")
+    assert not rep.ok
+    assert any(f.code == "HOST_CONFIG_PARSE_ERROR" and "tomli" in f.message for f in rep.findings)

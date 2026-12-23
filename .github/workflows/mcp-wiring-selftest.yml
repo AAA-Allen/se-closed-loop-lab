@@ -34,14 +34,18 @@ jobs:
           format: github
 
   verify-extras:
-    name: Full Verify Extras (griffe + diff-cover)
+    name: Full Verify Extras (Py ${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
 
       - uses: actions/setup-node@v4
         with:
@@ -50,7 +54,7 @@ jobs:
       - name: Install package with dev & verify extras
         run: python -m pip install --upgrade pip && python -m pip install -e ".[dev,verify]"
 
-      - name: Run full 33-test suite (zero skipped)
+      - name: Run full test suite (zero skipped)
         run: |
           python -B -m pytest -v tests/test_mcp_wiring.py tests/test_probes.py tests/test_se_loop.py tests/test_lifecycle_trust.py
 

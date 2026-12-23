@@ -14,9 +14,16 @@ import ast
 import json
 import pathlib
 import re
-import tomllib
 from dataclasses import dataclass, field
 from typing import Any
+
+try:
+    import tomllib as _tomllib  # Python 3.11+
+except ModuleNotFoundError:  # pragma: no cover - Python 3.10 fallback
+    try:
+        import tomli as _tomllib  # type: ignore[no-redef]
+    except ModuleNotFoundError:
+        _tomllib = None  # type: ignore[assignment]
 
 
 @dataclass
@@ -71,11 +78,16 @@ def _load_allowlist_tools(config_path: pathlib.Path) -> set[str] | None:
     if not config_path.exists():
         return None
     suffix = config_path.suffix.lower()
-    raw = config_path.read_text(encoding="utf-8", errors="replace")
+    raw = config_path.read_text(encoding="utf-8-sig", errors="replace")
     found: set[str] = set()
+    parse_errors: tuple[type[BaseException], ...] = (ValueError,)
+    if _tomllib is not None:
+        parse_errors = (ValueError, _tomllib.TOMLDecodeError)
     try:
         if suffix == ".toml":
-            data = tomllib.loads(raw)
+            if _tomllib is None:
+                return None
+            data = _tomllib.loads(raw)
             for server_cfg in (data.get("mcp_servers") or {}).values():
                 if isinstance(server_cfg, dict) and isinstance(server_cfg.get("enabled_tools"), list):
                     found.update(str(x) for x in server_cfg["enabled_tools"])
@@ -88,7 +100,7 @@ def _load_allowlist_tools(config_path: pathlib.Path) -> set[str] | None:
                     found.update(str(x) for x in server_cfg["enabled_tools"])
         else:
             return None
-    except (ValueError, tomllib.TOMLDecodeError):
+    except parse_errors:
         return None
     return found if found else None
 

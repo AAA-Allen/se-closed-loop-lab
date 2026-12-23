@@ -37,6 +37,10 @@ inputs:
     description: "Per-request JSON-RPC timeout in seconds"
     required: false
     default: "15"
+  strict:
+    description: "Escalate missing host server declarations to errors (true/false)"
+    required: false
+    default: "false"
   format:
     description: "Output format: github | text | json"
     required: false
@@ -62,12 +66,15 @@ runs:
         INPUT_COMMAND: ${{ inputs.command }}
         INPUT_CWD: ${{ inputs.cwd }}
         INPUT_TIMEOUT: ${{ inputs.timeout }}
+        INPUT_STRICT: ${{ inputs.strict }}
         INPUT_FORMAT: ${{ inputs.format }}
       run: |
         python3 -B - <<'PY'
         import os, shlex, subprocess, sys
 
         cmd = [sys.executable, "-B", "-m", "se_loop.cli", "mcp-wiring", "--format", os.environ["INPUT_FORMAT"], "--timeout", os.environ["INPUT_TIMEOUT"]]
+        if os.environ.get("INPUT_STRICT", "").lower() in ("1", "true", "yes"):
+            cmd.append("--strict")
         if os.environ["INPUT_SERVER"]:
             cmd += ["--server", os.environ["INPUT_SERVER"]]
         if os.environ["INPUT_HOST"]:
