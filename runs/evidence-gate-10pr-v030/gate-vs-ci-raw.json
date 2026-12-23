@@ -1,0 +1,3079 @@
+{
+  "sample_sha256": "272b9ee5b65503d645c86dd254f7fec9db06fb90d450051c87c27bc18070dbc6",
+  "results": [
+    {
+      "slot": 1,
+      "repo": "pytest-dev/pytest",
+      "number": 15718,
+      "url": "https://github.com/pytest-dev/pytest/pull/15718",
+      "title": "Show short KeyboardInterrupt traceback by default",
+      "base_sha": "f79d2749669abdb531bee8c696a430bdf42ddde8",
+      "head_sha": "d3c5d5ca70590684b82d68cbcdfecee0772c7d86",
+      "merged_at": null,
+      "pr_state_now": "open",
+      "errors": [],
+      "files_count": 4,
+      "changed_paths": [
+        "changelog/9201.improvement.rst",
+        "doc/en/how-to/output.rst",
+        "src/_pytest/terminal.py",
+        "testing/test_terminal.py"
+      ],
+      "files": [
+        {
+          "filename": "changelog/9201.improvement.rst",
+          "previous_filename": null,
+          "status": "added",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "filename": "doc/en/how-to/output.rst",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3
+        },
+        {
+          "filename": "src/_pytest/terminal.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 21,
+          "deletions": 2
+        },
+        {
+          "filename": "testing/test_terminal.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 83,
+          "deletions": 4
+        }
+      ],
+      "gate_policy_sha256": "156468f2c85a269f81937e4c27c319fbd2cab12baab19f6df3c5f2b068033e34",
+      "gate_triggered_obligations": [
+        "PYTEST_CORE_TESTS",
+        "PYTEST_DOCTESTS",
+        "PYTEST_LINTING"
+      ],
+      "ci_check_runs_count": 68,
+      "ci_check_runs": [
+        {
+          "name": "check",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-pypy3-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (doctesting)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py313)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-freeze)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py316)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-lsof-numpy-pexpect)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (plugins)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-twisted25)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py311)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py313-pexpect)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py311)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py310)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py313)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-twisted24)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py311-pluggy)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py311-pluggy)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-asynctest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-asynctest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-twisted25)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-twisted24)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "package",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "check",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "Changelog entry",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "pyba-chronographer"
+        },
+        {
+          "name": "codecov/patch",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "codecov"
+        },
+        {
+          "name": "build (plugins)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py313)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py311-pluggy)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (doctesting)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py315)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-pypy3-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py313-pexpect)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py316)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py310)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-lsof-numpy-pexpect)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py311)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-twisted24)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py311)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-twisted25)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-asynctest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-twisted25)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py313)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-asynctest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-freeze)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py311-pluggy)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-twisted24)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "package",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "repo": "huggingface/huggingface_hub",
+      "number": 5656,
+      "url": "https://github.com/huggingface/huggingface_hub/pull/5656",
+      "title": "[Bot] Update inference types",
+      "base_sha": "db026174ef7ee8e24ec513de1244f896993eada2",
+      "head_sha": "a658a2430de7c45fe4b37f76d1ef1fe75ee5bb9d",
+      "merged_at": null,
+      "pr_state_now": "open",
+      "errors": [],
+      "files_count": 36,
+      "changed_paths": [
+        "docs/source/en/package_reference/inference_types.md",
+        "src/huggingface_hub/inference/_client.py",
+        "src/huggingface_hub/inference/_generated/_async_client.py",
+        "src/huggingface_hub/inference/_generated/types/__init__.py",
+        "src/huggingface_hub/inference/_generated/types/audio_classification.py",
+        "src/huggingface_hub/inference/_generated/types/automatic_speech_recognition.py",
+        "src/huggingface_hub/inference/_generated/types/depth_estimation.py",
+        "src/huggingface_hub/inference/_generated/types/document_question_answering.py",
+        "src/huggingface_hub/inference/_generated/types/feature_extraction.py",
+        "src/huggingface_hub/inference/_generated/types/fill_mask.py",
+        "src/huggingface_hub/inference/_generated/types/image_classification.py",
+        "src/huggingface_hub/inference/_generated/types/image_segmentation.py",
+        "src/huggingface_hub/inference/_generated/types/image_text_to_image.py",
+        "src/huggingface_hub/inference/_generated/types/image_text_to_video.py",
+        "src/huggingface_hub/inference/_generated/types/image_to_image.py",
+        "src/huggingface_hub/inference/_generated/types/image_to_text.py",
+        "src/huggingface_hub/inference/_generated/types/image_to_video.py",
+        "src/huggingface_hub/inference/_generated/types/object_detection.py",
+        "src/huggingface_hub/inference/_generated/types/question_answering.py",
+        "src/huggingface_hub/inference/_generated/types/sentence_similarity.py",
+        "src/huggingface_hub/inference/_generated/types/summarization.py",
+        "src/huggingface_hub/inference/_generated/types/table_question_answering.py",
+        "src/huggingface_hub/inference/_generated/types/text_classification.py",
+        "src/huggingface_hub/inference/_generated/types/text_generation.py",
+        "src/huggingface_hub/inference/_generated/types/text_ranking.py",
+        "src/huggingface_hub/inference/_generated/types/text_to_audio.py",
+        "src/huggingface_hub/inference/_generated/types/text_to_image.py",
+        "src/huggingface_hub/inference/_generated/types/text_to_speech.py",
+        "src/huggingface_hub/inference/_generated/types/text_to_video.py",
+        "src/huggingface_hub/inference/_generated/types/token_classification.py",
+        "src/huggingface_hub/inference/_generated/types/translation.py",
+        "src/huggingface_hub/inference/_generated/types/video_classification.py",
+        "src/huggingface_hub/inference/_generated/types/visual_question_answering.py",
+        "src/huggingface_hub/inference/_generated/types/zero_shot_classification.py",
+        "src/huggingface_hub/inference/_generated/types/zero_shot_image_classification.py",
+        "src/huggingface_hub/inference/_generated/types/zero_shot_object_detection.py"
+      ],
+      "files": [
+        {
+          "filename": "docs/source/en/package_reference/inference_types.md",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 10,
+          "deletions": 0
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_client.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 158,
+          "deletions": 81
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/_async_client.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 158,
+          "deletions": 81
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/__init__.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/audio_classification.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/automatic_speech_recognition.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 21,
+          "deletions": 21
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/depth_estimation.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/document_question_answering.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 10,
+          "deletions": 10
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/feature_extraction.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/fill_mask.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/image_classification.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/image_segmentation.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/image_text_to_image.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 9,
+          "deletions": 9
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/image_text_to_video.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 10,
+          "deletions": 10
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/image_to_image.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 7,
+          "deletions": 7
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/image_to_text.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 21,
+          "deletions": 21
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/image_to_video.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 9,
+          "deletions": 9
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/object_detection.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 4,
+          "deletions": 2
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/question_answering.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 10,
+          "deletions": 8
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/sentence_similarity.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/summarization.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/table_question_answering.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/text_classification.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/text_generation.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 32,
+          "deletions": 32
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/text_ranking.py",
+          "previous_filename": null,
+          "status": "added",
+          "additions": 32,
+          "deletions": 0
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/text_to_audio.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 19,
+          "deletions": 19
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/text_to_image.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 9,
+          "deletions": 9
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/text_to_speech.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 20,
+          "deletions": 20
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/text_to_video.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 7,
+          "deletions": 7
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/token_classification.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/translation.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 5,
+          "deletions": 5
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/video_classification.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/visual_question_answering.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 4,
+          "deletions": 4
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/zero_shot_classification.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 4,
+          "deletions": 2
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/zero_shot_image_classification.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 3,
+          "deletions": 1
+        },
+        {
+          "filename": "src/huggingface_hub/inference/_generated/types/zero_shot_object_detection.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0
+        }
+      ],
+      "gate_policy_sha256": "a973744659c3581913d5e82684664297a4427ade5ff31c49d1146c9ac354959f",
+      "gate_triggered_obligations": [
+        "HF_BASE_IMPORT_CHECK",
+        "HF_STATIC_AND_ALL_EXPORTS",
+        "HF_INFERENCE_CONTRACT_CHECK",
+        "HF_CLI_REFERENCE_SYNC",
+        "HF_TYPECHECK_MYPY"
+      ],
+      "ci_check_runs_count": 59,
+      "ci_check_runs": [
+        {
+          "name": "Cursor Bugbot",
+          "status": "completed",
+          "conclusion": "neutral",
+          "app": "cursor"
+        },
+        {
+          "name": "build / build_pr_documentation",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.13, gradio)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, api)",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, Python 3.10, torch_1.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.12, torch_latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Package denylist check (npm)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Pin check (SHA + comment)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Denylist check",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "check-imports",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "check_code_quality",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "OSV vulnerability + malware scan",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Analyze (python)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Analyze (actions)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-advanced-security"
+        },
+        {
+          "name": "build / build_pr_documentation",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "Package denylist check (npm)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "OSV vulnerability + malware scan",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Pin check (SHA + comment)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, api)",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, Python 3.10, torch_1.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.12, torch_latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.13, gradio)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Denylist check",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "check-imports",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "check_code_quality",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "Analyze (python)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Analyze (actions)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "trufflehog",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "repo": "pytest-dev/pytest",
+      "number": 15717,
+      "url": "https://github.com/pytest-dev/pytest/pull/15717",
+      "title": "Add --looponfail to run tests again when files change",
+      "base_sha": "35ace931358c9907d4f06f62612b55e92dfbb080",
+      "head_sha": "b888c84616bcf8038448e030a9aef54f8d75528b",
+      "merged_at": null,
+      "pr_state_now": "open",
+      "errors": [],
+      "files_count": 7,
+      "changed_paths": [
+        "changelog/2629.feature.rst",
+        "doc/en/reference/reference.rst",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/deprecated.py",
+        "src/_pytest/hookspec.py",
+        "src/_pytest/looponfail.py",
+        "testing/test_looponfail.py"
+      ],
+      "files": [
+        {
+          "filename": "changelog/2629.feature.rst",
+          "previous_filename": null,
+          "status": "added",
+          "additions": 7,
+          "deletions": 0
+        },
+        {
+          "filename": "doc/en/reference/reference.rst",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 10,
+          "deletions": 0
+        },
+        {
+          "filename": "src/_pytest/config/__init__.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0
+        },
+        {
+          "filename": "src/_pytest/deprecated.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 6,
+          "deletions": 0
+        },
+        {
+          "filename": "src/_pytest/hookspec.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 21,
+          "deletions": 0
+        },
+        {
+          "filename": "src/_pytest/looponfail.py",
+          "previous_filename": null,
+          "status": "added",
+          "additions": 159,
+          "deletions": 0
+        },
+        {
+          "filename": "testing/test_looponfail.py",
+          "previous_filename": null,
+          "status": "added",
+          "additions": 263,
+          "deletions": 0
+        }
+      ],
+      "gate_policy_sha256": "156468f2c85a269f81937e4c27c319fbd2cab12baab19f6df3c5f2b068033e34",
+      "gate_triggered_obligations": [
+        "PYTEST_CORE_TESTS",
+        "PYTEST_DOCTESTS",
+        "PYTEST_LINTING"
+      ],
+      "ci_check_runs_count": 35,
+      "ci_check_runs": [
+        {
+          "name": "check",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "codecov/patch",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "codecov"
+        },
+        {
+          "name": "build (windows-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (doctesting)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (plugins)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-twisted25)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-pypy3-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py313)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py313-pexpect)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py311)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py310)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-twisted24)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-freeze)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py311-pluggy)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-asynctest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py316)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-twisted25)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py311-pluggy)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-twisted24)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-lsof-numpy-pexpect)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py313)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-asynctest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py311)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "package",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Changelog entry",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "pyba-chronographer"
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "repo": "pytest-dev/pytest",
+      "number": 15716,
+      "url": "https://github.com/pytest-dev/pytest/pull/15716",
+      "title": "[PR #14717/0c96a297 backport][9.2.x] assertion: fix crash explaining dict.items() comparisons with unhashable values",
+      "base_sha": "00247d6e9ddc11fdd59d620e03ae8503a8913ad2",
+      "head_sha": "ee7349b2008a550ab827a34c4e5f08b755b8bfe0",
+      "merged_at": null,
+      "pr_state_now": "open",
+      "errors": [],
+      "files_count": 4,
+      "changed_paths": [
+        "AUTHORS",
+        "changelog/14717.bugfix.rst",
+        "src/_pytest/assertion/_compare_set.py",
+        "testing/test_assertion.py"
+      ],
+      "files": [
+        {
+          "filename": "AUTHORS",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "filename": "changelog/14717.bugfix.rst",
+          "previous_filename": null,
+          "status": "added",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "filename": "src/_pytest/assertion/_compare_set.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 4,
+          "deletions": 1
+        },
+        {
+          "filename": "testing/test_assertion.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 26,
+          "deletions": 0
+        }
+      ],
+      "gate_policy_sha256": "156468f2c85a269f81937e4c27c319fbd2cab12baab19f6df3c5f2b068033e34",
+      "gate_triggered_obligations": [
+        "PYTEST_CORE_TESTS",
+        "PYTEST_DOCTESTS",
+        "PYTEST_LINTING"
+      ],
+      "ci_check_runs_count": 34,
+      "ci_check_runs": [
+        {
+          "name": "codecov/patch",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "codecov"
+        },
+        {
+          "name": "check",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (plugins)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py313)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (doctesting)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py311)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-pluggy)",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py310)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py313-pexpect)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-asynctest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-freeze)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-pypy3-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-twisted25)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-twisted24)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-pluggy)",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py313)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-twisted24)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-lsof-numpy-pexpect)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-asynctest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py311)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-twisted25)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "package",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Changelog entry",
+          "status": "completed",
+          "conclusion": "neutral",
+          "app": "pyba-chronographer"
+        }
+      ]
+    },
+    {
+      "slot": 5,
+      "repo": "pytest-dev/pytest",
+      "number": 15714,
+      "url": "https://github.com/pytest-dev/pytest/pull/15714",
+      "title": "Respect ignored paths when normalizing overlapping collection arguments",
+      "base_sha": "0c96a2979c9751db93514103d568ea996b987b69",
+      "head_sha": "2179e91a074a7a9560c0d091c9a167d85f5b40a5",
+      "merged_at": null,
+      "pr_state_now": "open",
+      "errors": [],
+      "files_count": 3,
+      "changed_paths": [
+        "changelog/12605.bugfix.rst",
+        "src/_pytest/main.py",
+        "testing/test_collection.py"
+      ],
+      "files": [
+        {
+          "filename": "changelog/12605.bugfix.rst",
+          "previous_filename": null,
+          "status": "added",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "filename": "src/_pytest/main.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 62,
+          "deletions": 12
+        },
+        {
+          "filename": "testing/test_collection.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 122,
+          "deletions": 0
+        }
+      ],
+      "gate_policy_sha256": "156468f2c85a269f81937e4c27c319fbd2cab12baab19f6df3c5f2b068033e34",
+      "gate_triggered_obligations": [
+        "PYTEST_CORE_TESTS",
+        "PYTEST_DOCTESTS",
+        "PYTEST_LINTING"
+      ],
+      "ci_check_runs_count": 35,
+      "ci_check_runs": [
+        {
+          "name": "codecov/patch",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "codecov"
+        },
+        {
+          "name": "check",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py311)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (plugins)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py316)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py313-pexpect)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (doctesting)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py310)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py313)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py311-pluggy)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-asynctest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-pypy3-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py311)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-lsof-numpy-pexpect)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py313)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-freeze)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-twisted25)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-twisted24)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-twisted24)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py311-pluggy)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-twisted25)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-asynctest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Changelog entry",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "pyba-chronographer"
+        },
+        {
+          "name": "package",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        }
+      ]
+    },
+    {
+      "slot": 6,
+      "repo": "pytest-dev/pytest",
+      "number": 15713,
+      "url": "https://github.com/pytest-dev/pytest/pull/15713",
+      "title": "doctest: report unknown doctest_optionflags as a usage error",
+      "base_sha": "ac98dd5dc43034f7d5f7f19519e2ef3e51a20fd7",
+      "head_sha": "34d407d0f9629e95b1fc9ed408e38090e3d7610d",
+      "merged_at": null,
+      "pr_state_now": "open",
+      "errors": [],
+      "files_count": 4,
+      "changed_paths": [
+        "AUTHORS",
+        "changelog/15711.bugfix.rst",
+        "src/_pytest/doctest.py",
+        "testing/test_doctest.py"
+      ],
+      "files": [
+        {
+          "filename": "AUTHORS",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "filename": "changelog/15711.bugfix.rst",
+          "previous_filename": null,
+          "status": "added",
+          "additions": 1,
+          "deletions": 0
+        },
+        {
+          "filename": "src/_pytest/doctest.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 31,
+          "deletions": 0
+        },
+        {
+          "filename": "testing/test_doctest.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 47,
+          "deletions": 0
+        }
+      ],
+      "gate_policy_sha256": "156468f2c85a269f81937e4c27c319fbd2cab12baab19f6df3c5f2b068033e34",
+      "gate_triggered_obligations": [
+        "PYTEST_CORE_TESTS",
+        "PYTEST_DOCTESTS",
+        "PYTEST_LINTING"
+      ],
+      "ci_check_runs_count": 35,
+      "ci_check_runs": [
+        {
+          "name": "check",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "codecov/patch",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "codecov"
+        },
+        {
+          "name": "build (macos-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py313-pexpect)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py311)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py310)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (macos-py313)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (doctesting)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-twisted25)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-pypy3-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (plugins)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py316)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-twisted25)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-xdist)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-freeze)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py313)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-asynctest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py311-pluggy)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py311-pluggy)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py311)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-unittest-twisted24)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py314)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py315)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-twisted24)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (ubuntu-py310-lsof-numpy-pexpect)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py312)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build (windows-py310-unittest-asynctest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Changelog entry",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "pyba-chronographer"
+        },
+        {
+          "name": "package",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        }
+      ]
+    },
+    {
+      "slot": 7,
+      "repo": "huggingface/huggingface_hub",
+      "number": 5654,
+      "url": "https://github.com/huggingface/huggingface_hub/pull/5654",
+      "title": "[Sandbox] [Do not merge] Try `apt-get` and `sudo` without root",
+      "base_sha": "db026174ef7ee8e24ec513de1244f896993eada2",
+      "head_sha": "9ab48107d5e2d87fba860568aef9f2f8e5abb013",
+      "merged_at": null,
+      "pr_state_now": "open",
+      "errors": [],
+      "files_count": 2,
+      "changed_paths": [
+        "docs/source/en/guides/sandbox.md",
+        "src/huggingface_hub/_sandbox.py"
+      ],
+      "files": [
+        {
+          "filename": "docs/source/en/guides/sandbox.md",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "filename": "src/huggingface_hub/_sandbox.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 10,
+          "deletions": 4
+        }
+      ],
+      "gate_policy_sha256": "a973744659c3581913d5e82684664297a4427ade5ff31c49d1146c9ac354959f",
+      "gate_triggered_obligations": [
+        "HF_BASE_IMPORT_CHECK",
+        "HF_STATIC_AND_ALL_EXPORTS",
+        "HF_CLI_REFERENCE_SYNC",
+        "HF_TYPECHECK_MYPY"
+      ],
+      "ci_check_runs_count": 30,
+      "ci_check_runs": [
+        {
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-advanced-security"
+        },
+        {
+          "name": "build / build_pr_documentation",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, api)",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, Python 3.10, torch_1.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, api)",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.12, torch_latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, api)",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, api)",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.13, gradio)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "check-imports",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "OSV vulnerability + malware scan",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Denylist check",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Package denylist check (npm)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "check_code_quality",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Pin check (SHA + comment)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Analyze (python)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Analyze (actions)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "trufflehog",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        }
+      ]
+    },
+    {
+      "slot": 8,
+      "repo": "huggingface/huggingface_hub",
+      "number": 5652,
+      "url": "https://github.com/huggingface/huggingface_hub/pull/5652",
+      "title": "[HfApi] Parse `storageVersion` in `KernelInfo`",
+      "base_sha": "aeb1cf25653f636356dbc9473c6d3cd05306379d",
+      "head_sha": "db820dd55db9ccb11bc0ed78749af4d813f04d58",
+      "merged_at": "2026-12-21T17:45:39Z",
+      "pr_state_now": "closed",
+      "errors": [],
+      "files_count": 1,
+      "changed_paths": [
+        "src/huggingface_hub/hf_api.py"
+      ],
+      "files": [
+        {
+          "filename": "src/huggingface_hub/hf_api.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0
+        }
+      ],
+      "gate_policy_sha256": "a973744659c3581913d5e82684664297a4427ade5ff31c49d1146c9ac354959f",
+      "gate_triggered_obligations": [
+        "HF_BASE_IMPORT_CHECK",
+        "HF_STATIC_AND_ALL_EXPORTS",
+        "HF_TYPECHECK_MYPY"
+      ],
+      "ci_check_runs_count": 31,
+      "ci_check_runs": [
+        {
+          "name": "Cursor Bugbot",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "cursor"
+        },
+        {
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-advanced-security"
+        },
+        {
+          "name": "check_code_quality",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.12, torch_latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, Python 3.10, torch_1.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build / build_pr_documentation",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.13, gradio)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, api)",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "check-imports",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "OSV vulnerability + malware scan",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Pin check (SHA + comment)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Denylist check",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Package denylist check (npm)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Analyze (actions)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Analyze (python)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "trufflehog",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        }
+      ]
+    },
+    {
+      "slot": 9,
+      "repo": "huggingface/huggingface_hub",
+      "number": 5649,
+      "url": "https://github.com/huggingface/huggingface_hub/pull/5649",
+      "title": "[CLI] Warn about skipped files in multi-file `hf download`",
+      "base_sha": "be0facfca4a5ef2237a728ae1a51cdfc7e623465",
+      "head_sha": "e48e18cde494c82eeacb7b470860ab0656fd38c2",
+      "merged_at": "2026-12-21T12:22:50Z",
+      "pr_state_now": "closed",
+      "errors": [],
+      "files_count": 1,
+      "changed_paths": [
+        "src/huggingface_hub/cli/download.py"
+      ],
+      "files": [
+        {
+          "filename": "src/huggingface_hub/cli/download.py",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 28,
+          "deletions": 4
+        }
+      ],
+      "gate_policy_sha256": "a973744659c3581913d5e82684664297a4427ade5ff31c49d1146c9ac354959f",
+      "gate_triggered_obligations": [
+        "HF_BASE_IMPORT_CHECK",
+        "HF_STATIC_AND_ALL_EXPORTS",
+        "HF_CLI_REFERENCE_SYNC",
+        "HF_TYPECHECK_MYPY"
+      ],
+      "ci_check_runs_count": 27,
+      "ci_check_runs": [
+        {
+          "name": "check_code_quality",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Pin check (SHA + comment)",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "Package denylist check (npm)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "OSV vulnerability + malware scan",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Denylist check",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.12, torch_latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, Python 3.10, torch_1.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.13, gradio)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "check-imports",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build / build_pr_documentation",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Cursor Bugbot",
+          "status": "completed",
+          "conclusion": "neutral",
+          "app": "cursor"
+        }
+      ]
+    },
+    {
+      "slot": 10,
+      "repo": "huggingface/huggingface_hub",
+      "number": 5648,
+      "url": "https://github.com/huggingface/huggingface_hub/pull/5648",
+      "title": "[Docs] Replace removed [inference] extra in translated READMEs",
+      "base_sha": "92130e5993de59938bdaaae9f8998e4bec6053f1",
+      "head_sha": "a20b9eaf3946e5ba52a1a4ba7cda1c24c632c511",
+      "merged_at": "2026-12-21T11:32:28Z",
+      "pr_state_now": "closed",
+      "errors": [],
+      "files_count": 4,
+      "changed_paths": [
+        "i18n/README_cn.md",
+        "i18n/README_de.md",
+        "i18n/README_hi.md",
+        "i18n/README_ko.md"
+      ],
+      "files": [
+        {
+          "filename": "i18n/README_cn.md",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2
+        },
+        {
+          "filename": "i18n/README_de.md",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2
+        },
+        {
+          "filename": "i18n/README_hi.md",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2
+        },
+        {
+          "filename": "i18n/README_ko.md",
+          "previous_filename": null,
+          "status": "modified",
+          "additions": 2,
+          "deletions": 2
+        }
+      ],
+      "gate_policy_sha256": "a973744659c3581913d5e82684664297a4427ade5ff31c49d1146c9ac354959f",
+      "gate_triggered_obligations": [],
+      "ci_check_runs_count": 27,
+      "ci_check_runs": [
+        {
+          "name": "build / build_pr_documentation",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.12, torch_latest)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, Python 3.10, torch_1.11)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, transfer (no hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.10, inference)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.15, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, transfer (hf_xet))",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.10, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-windows (3.15, api)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "build-ubuntu (3.13, gradio)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "check-imports",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Package denylist check (npm)",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Pin check (SHA + comment)",
+          "status": "completed",
+          "conclusion": "failure",
+          "app": "github-actions"
+        },
+        {
+          "name": "OSV vulnerability + malware scan",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Denylist check",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "check_code_quality",
+          "status": "completed",
+          "conclusion": "success",
+          "app": "github-actions"
+        },
+        {
+          "name": "Cursor Bugbot",
+          "status": "completed",
+          "conclusion": "neutral",
+          "app": "cursor"
+        }
+      ]
+    }
+  ]
+}
