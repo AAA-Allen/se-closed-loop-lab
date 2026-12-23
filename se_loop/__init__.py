@@ -29,11 +29,18 @@ from .evidence import (
     verify_bundle_integrity,
 )
 from .evidence_planner import (
+    ChangeEntry,
+    ChangeSet,
     EvidenceObligation,
     EvidencePlan,
     OBLIGATION_CATALOG,
+    compute_candidate_digest,
+    compute_receipt_sha256,
+    load_git_change_set,
     plan_evidence,
+    plan_evidence_for_changeset,
 )
+from .evidence_runner import run_unit_regression_evidence
 from .gates import (
     AuditVerdict,
     GateResult,
@@ -74,6 +81,8 @@ from .probes import (
 __all__ = [
     "Actor",
     "AuditVerdict",
+    "ChangeEntry",
+    "ChangeSet",
     "DiagnosisResult",
     "EvidenceBundle",
     "EvidenceObligation",
@@ -106,6 +115,8 @@ __all__ = [
     "check_ticket",
     "classify_gate_failures",
     "compile_task_spec",
+    "compute_candidate_digest",
+    "compute_receipt_sha256",
     "diagnose_bundle",
     "evaluate_round_with_routing",
     "gate4b_diff_coverage",
@@ -113,8 +124,10 @@ __all__ = [
     "integrate_verified_patch",
     "list_tickets",
     "load_bundle_file",
+    "load_git_change_set",
     "load_tools_json",
     "plan_evidence",
+    "plan_evidence_for_changeset",
     "prepare_ticket",
     "probe_cross_enum_dispatch",
     "probe_host_wiring",
@@ -122,6 +135,7 @@ __all__ = [
     "probe_mcp_stdio_tools",
     "probe_persistence_risk",
     "run_closed_loop",
+    "run_unit_regression_evidence",
     "sha256_hex",
     "sign_bundle",
     "transition_stage",

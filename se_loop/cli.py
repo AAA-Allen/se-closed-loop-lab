@@ -14,10 +14,12 @@ from .engine import check_ticket, init_workspace, list_tickets, prepare_ticket
 from .evidence import load_bundle_file
 from .evidence_planner import (
     format_plan_text,
-    load_diff_from_git,
-    load_satisfied_evidence,
-    plan_evidence,
+    load_evidence_input,
+    load_git_change_set,
+    parse_diff_changeset,
+    plan_evidence_for_changeset,
 )
+from .evidence_runner import run_unit_regression_evidence
 from .installer import install_host_adapter
 from .mcp_wiring import (
     WiringRuntimeError,
@@ -90,14 +92,26 @@ def main(argv: list[str] | None = None) -> None:
 
     p_plan = sub.add_parser(
         "plan-evidence",
-        help="Deterministically derive required verification obligations, VOI order, and STOP/CONTINUE/ABSTAIN decision from a diff",
+        help="Deterministically derive required verification obligations, VOI order, and STOP/CONTINUE/ABSTAIN decision",
     )
     p_plan.add_argument("--diff-file", default=None, type=pathlib.Path, help="Unified diff file")
     p_plan.add_argument("--git-range", default=None, help="Git diff range (e.g. HEAD~1..HEAD or 70d1d02..bc4a7a3)")
-    p_plan.add_argument("--repo", default=".", type=pathlib.Path, help="Git repo path when using --git-range")
-    p_plan.add_argument("--evidence", default=None, type=pathlib.Path, help="JSON list (or {'satisfied':[...]}) of verified obligation IDs")
+    p_plan.add_argument("--worktree", action="store_true", help="Inspect uncommitted changes + untracked files against HEAD")
+    p_plan.add_argument("--repo", default=".", type=pathlib.Path, help="Git repo path when using --git-range/--worktree")
+    p_plan.add_argument("--evidence", default=None, type=pathlib.Path, help="JSON receipt (or list of receipts) bound to candidate_digest")
     p_plan.add_argument("--format", default="json", choices=["json", "text"])
     p_plan.add_argument("--fail-on-missing", action="store_true", help="Exit 1 when decision is CONTINUE_VERIFY or ABSTAIN_*")
+
+    p_ver = sub.add_parser(
+        "verify-evidence",
+        help="Run EV_UNIT_REGRESSION and emit a tamper-evident, candidate-bound receipt.json",
+    )
+    p_ver.add_argument("--repo", default=".", type=pathlib.Path, help="Target git repo path")
+    p_ver.add_argument("--git-range", default=None, help="Bind receipt to git diff range")
+    p_ver.add_argument("--worktree", action="store_true", help="Bind receipt to uncommitted worktree + untracked files vs HEAD")
+    p_ver.add_argument("--output", required=True, type=pathlib.Path, help="Path to write signed receipt.json")
+    p_ver.add_argument("--timeout", default=180.0, type=float, help="Test runner timeout in seconds")
+    p_ver.add_argument("command", nargs=argparse.REMAINDER, help="Test command after `--`")
 
     args = parser.parse_args(argv)
     hmac_key = os.getenv("DIST_EVIDENCE_HMAC_KEY") or None
@@ -169,13 +183,13 @@ def main(argv: list[str] | None = None) -> None:
     elif args.cmd == "plan-evidence":
         try:
             if args.diff_file is not None:
-                diff_text = args.diff_file.read_text(encoding="utf-8-sig")
-            elif args.git_range is not None:
-                diff_text = load_diff_from_git(args.repo, args.git_range)
+                cs = parse_diff_changeset(args.diff_file.read_text(encoding="utf-8-sig"))
+            elif args.worktree or args.git_range is not None:
+                cs = load_git_change_set(args.repo, git_range=args.git_range, worktree=args.worktree)
             else:
-                raise ValueError("Provide either --diff-file <path> or --git-range <A..B>")
-            satisfied = load_satisfied_evidence(args.evidence) if args.evidence is not None else set()
-            plan = plan_evidence(diff_text, satisfied_evidence=satisfied)
+                raise ValueError("Provide --diff-file <path>, --git-range <A..B>, or --worktree")
+            ev_input = load_evidence_input(args.evidence) if args.evidence is not None else None
+            plan = plan_evidence_for_changeset(cs, evidence_input=ev_input)
         except Exception as exc:
             print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
             raise SystemExit(2) from exc
@@ -186,6 +200,26 @@ def main(argv: list[str] | None = None) -> None:
         if args.fail_on_missing and plan.decision not in ("STOP_NO_ACTION", "STOP_VERIFIED"):
             raise SystemExit(1)
         raise SystemExit(0)
+    elif args.cmd == "verify-evidence":
+        raw_cmd = list(args.command or [])
+        if raw_cmd and raw_cmd[0] == "--":
+            raw_cmd = raw_cmd[1:]
+        try:
+            if not (args.worktree or args.git_range):
+                raise ValueError("Provide either --worktree or --git-range <A..B>")
+            receipt = run_unit_regression_evidence(
+                args.repo,
+                raw_cmd,
+                git_range=args.git_range,
+                worktree=args.worktree,
+                output_path=args.output,
+                timeout=args.timeout,
+            )
+        except Exception as exc:
+            print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+            raise SystemExit(2) from exc
+        print(json.dumps(receipt, indent=2, ensure_ascii=False))
+        raise SystemExit(0 if receipt["passed"] else 1)
     else:
         out = install_host_adapter(args.editor, args.target)
 

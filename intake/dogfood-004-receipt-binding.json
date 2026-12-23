@@ -1,0 +1,29 @@
+{
+  "ticket_id": "dogfood-004",
+  "task_kind": "BUGFIX",
+  "target_repo": "AAA-Allen/se-closed-loop-lab",
+  "base_sha": "e5e3db3",
+  "source": "independent_decision_path_audit",
+  "defects": [
+    {
+      "id": "EP-1",
+      "issue": "Deleted Python modules, pure renames, and binary modifications lacked `+++ b/` headers, producing `files_changed=[]` and `STOP_NO_ACTION`.",
+      "expected": "Use `git diff --name-status -z` for git inputs (retaining old and new paths) plus header-aware fallback for raw patch files. Binary/opaque edits return `ABSTAIN_INSUFFICIENT_CONTEXT`."
+    },
+    {
+      "id": "EP-2",
+      "issue": "`requirements.txt` changes matched `.txt` in `_DOC_EXTS` and were misclassified as docs.",
+      "expected": "`requirements*.txt` and `constraints*.txt` route to `python_compat` / `EV_PY_COMPAT_MATRIX`."
+    },
+    {
+      "id": "EP-3",
+      "issue": "Bare obligation ID list JSON allowed reusing a first change's claim on a second edit (`STOP_VERIFIED`, 0 tests run).",
+      "expected": "Require tamper-evident receipts bound to `candidate_digest` (including dirty worktree + untracked state), `exit_code == 0`, `passed == True`, and `tests_executed > 0`. Reject bare IDs, stale digests, tampered digests, failed runs, and zero-test runs with explicit invalidation reasons."
+    }
+  ],
+  "acceptance_scenario": "Agent edits code once -> runner executes EV_UNIT_REGRESSION and produces receipt -> plan-evidence yields STOP_VERIFIED (when only EV_UNIT_REGRESSION required). Agent edits code a second time (even uncommitted with same HEAD) -> first receipt is explicitly invalidated as stale_candidate_digest -> plan-evidence returns CONTINUE_VERIFY until re-run.",
+  "notes": [
+    "Keep intake/*.json classified as OPAQUE (do not blanket-ignore).",
+    "Add fetch-depth: 0 to verify-extras CI job so real git replay executes with 0 skipped."
+  ]
+}
