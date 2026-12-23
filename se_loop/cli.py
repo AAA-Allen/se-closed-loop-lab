@@ -12,6 +12,12 @@ from . import __version__
 from .diagnoser import diagnose_bundle
 from .engine import check_ticket, init_workspace, list_tickets, prepare_ticket
 from .evidence import load_bundle_file
+from .evidence_planner import (
+    format_plan_text,
+    load_diff_from_git,
+    load_satisfied_evidence,
+    plan_evidence,
+)
 from .installer import install_host_adapter
 from .mcp_wiring import (
     WiringRuntimeError,
@@ -82,6 +88,17 @@ def main(argv: list[str] | None = None) -> None:
     p_wire.add_argument("--format", default="json", choices=["json", "text", "github"])
     p_wire.add_argument("command", nargs=argparse.REMAINDER, help="Live MCP server command after `--`")
 
+    p_plan = sub.add_parser(
+        "plan-evidence",
+        help="Deterministically derive required verification obligations, VOI order, and STOP/CONTINUE/ABSTAIN decision from a diff",
+    )
+    p_plan.add_argument("--diff-file", default=None, type=pathlib.Path, help="Unified diff file")
+    p_plan.add_argument("--git-range", default=None, help="Git diff range (e.g. HEAD~1..HEAD or 70d1d02..bc4a7a3)")
+    p_plan.add_argument("--repo", default=".", type=pathlib.Path, help="Git repo path when using --git-range")
+    p_plan.add_argument("--evidence", default=None, type=pathlib.Path, help="JSON list (or {'satisfied':[...]}) of verified obligation IDs")
+    p_plan.add_argument("--format", default="json", choices=["json", "text"])
+    p_plan.add_argument("--fail-on-missing", action="store_true", help="Exit 1 when decision is CONTINUE_VERIFY or ABSTAIN_*")
+
     args = parser.parse_args(argv)
     hmac_key = os.getenv("DIST_EVIDENCE_HMAC_KEY") or None
 
@@ -149,6 +166,26 @@ def main(argv: list[str] | None = None) -> None:
         else:
             print(json.dumps(report.to_dict(), indent=2, ensure_ascii=False))
         raise SystemExit(0 if report.ok else 1)
+    elif args.cmd == "plan-evidence":
+        try:
+            if args.diff_file is not None:
+                diff_text = args.diff_file.read_text(encoding="utf-8-sig")
+            elif args.git_range is not None:
+                diff_text = load_diff_from_git(args.repo, args.git_range)
+            else:
+                raise ValueError("Provide either --diff-file <path> or --git-range <A..B>")
+            satisfied = load_satisfied_evidence(args.evidence) if args.evidence is not None else set()
+            plan = plan_evidence(diff_text, satisfied_evidence=satisfied)
+        except Exception as exc:
+            print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+            raise SystemExit(2) from exc
+        if args.format == "text":
+            print(format_plan_text(plan))
+        else:
+            print(json.dumps(plan.to_dict(), indent=2, ensure_ascii=False))
+        if args.fail_on_missing and plan.decision not in ("STOP_NO_ACTION", "STOP_VERIFIED"):
+            raise SystemExit(1)
+        raise SystemExit(0)
     else:
         out = install_host_adapter(args.editor, args.target)
 

@@ -28,6 +28,12 @@ from .evidence import (
     sign_bundle,
     verify_bundle_integrity,
 )
+from .evidence_planner import (
+    EvidenceObligation,
+    EvidencePlan,
+    OBLIGATION_CATALOG,
+    plan_evidence,
+)
 from .gates import (
     AuditVerdict,
     GateResult,
@@ -70,6 +76,8 @@ __all__ = [
     "AuditVerdict",
     "DiagnosisResult",
     "EvidenceBundle",
+    "EvidenceObligation",
+    "EvidencePlan",
     "FAILURE_ROUTING",
     "FailureClass",
     "FailureRoute",
@@ -78,6 +86,7 @@ __all__ = [
     "IntegrationResult",
     "InvariantViolation",
     "LoopResult",
+    "OBLIGATION_CATALOG",
     "ProbeFinding",
     "RoundRecord",
     "SUPPORTED_TASK_KINDS",
@@ -105,6 +114,7 @@ __all__ = [
     "list_tickets",
     "load_bundle_file",
     "load_tools_json",
+    "plan_evidence",
     "prepare_ticket",
     "probe_cross_enum_dispatch",
     "probe_host_wiring",

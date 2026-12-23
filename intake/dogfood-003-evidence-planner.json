@@ -1,0 +1,19 @@
+{
+  "ticket_id": "dogfood-003",
+  "task_kind": "FEATURE",
+  "target_repo": "AAA-Allen/se-closed-loop-lab",
+  "base_sha": "bc4a7a3",
+  "goal": "Build minimal deterministic evidence-planner: given a git diff and optional verified evidence receipts, output required verification obligations ordered by risk/cost ratio, plus a reliable STOP / CONTINUE / ABSTAIN decision.",
+  "design_principles": [
+    "Do NOT guess bugs via loose regexes; map verified risk surfaces to checkable evidence obligations.",
+    "AST-clean Python analysis: comments, docstrings, and CLI help= strings MUST NOT trigger SQL/persistence/concurrency obligations.",
+    "Fail-closed on opaque changes (unknown/binary executable diffs without evidence -> ABSTAIN_INSUFFICIENT_CONTEXT).",
+    "Zero LLM calls, zero third-party deps, Python 3.10+ compatible."
+  ],
+  "required_acceptance_evidence": [
+    "Unit tests covering all 5 risk surfaces, VOI cost ordering, STOP_NO_ACTION, STOP_VERIFIED, CONTINUE_VERIFY, ABSTAIN_INSUFFICIENT_CONTEXT",
+    "Comment/docstring immunity test with ALTER TABLE and BEGIN IMMEDIATE inside # comments, docstrings, and help= strings",
+    "Real git diff replay on dogfood-002 (70d1d02..bc4a7a3) catches EV_MCP_WIRING_LIVE, EV_PY_COMPAT_MATRIX, EV_CI_WORKFLOW_RUN",
+    "GitHub Actions 4-job matrix (Py 3.10, Py 3.12, Zero-Dep, TS MCP Smoke) green"
+  ]
+}

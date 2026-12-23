@@ -59,9 +59,11 @@ se-loop prepare  --bundle <evidence.json> --spec-id <id> --repo .
 se-loop check    --spec-id <id> --repo .
 se-loop status   --repo .
 se-loop mcp-wiring --server <name> --host <config.toml|mcp.json> --contract <contract.json> -- <server cmd>
+se-loop plan-evidence --git-range HEAD~1..HEAD --repo . --format text
 ```
 
 > **Cross-language MCP PR Gate (`action.yml`)**: Works on TypeScript/Node, Python, Rust, and Go MCP servers over stdio (newline or `Content-Length`) and Streamable HTTP (`--url`). See [docs/mcp-wiring.md](./docs/mcp-wiring.md).
+> **Sequential Evidence Planner (`se-loop plan-evidence`)**: Given a `git diff`, derives required verification obligations ordered by `risk / cost` and outputs `STOP_NO_ACTION / STOP_VERIFIED / CONTINUE_VERIFY / ABSTAIN_INSUFFICIENT_CONTEXT`. See [runs/dogfood-003-receipt.md](./runs/dogfood-003-receipt.md).
 
 ### Zero-Dependency MCP stdio Server (`se-loop-mcp`)
 
