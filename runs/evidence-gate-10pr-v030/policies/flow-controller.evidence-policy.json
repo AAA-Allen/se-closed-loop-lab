@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "repo": "flow-controller",
+  "dependency_files": [],
+  "obligations": [
+    {
+      "id": "FC_UNIT_SUITE",
+      "title": "flow-controller full unittest suite",
+      "description": "Runs all unittest modules on the checked-out commit.",
+      "always": true,
+      "parser": "unittest",
+      "require_nonzero_tests": true,
+      "command": [
+        "$PYTHON",
+        "-B",
+        "-m",
+        "unittest"
+      ]
+    },
+    {
+      "id": "FC_PERSISTENCE_AND_LEASE",
+      "title": "Legacy SQLite migration backfill & active RUNNING lease tests",
+      "description": "Triggered when persistence/state/evidence modules change.",
+      "triggers": [
+        "flow.py",
+        "evidence.py",
+        "kernel.py"
+      ],
+      "always": false,
+      "parser": "unittest",
+      "require_nonzero_tests": true,
+      "command": [
+        "$PYTHON",
+        "-B",
+        "-m",
+        "unittest",
+        "test_dogfood_001.py",
+        "test_dogfood_001_repair.py"
+      ]
+    },
+    {
+      "id": "FC_FROZEN_EVAL_GUARD",
+      "title": "Frozen eval & verification regression tests",
+      "description": "Triggered when eval/semantic/verification modules change.",
+      "triggers": [
+        "host_eval.py",
+        "semantic.py",
+        "verification.py"
+      ],
+      "always": false,
+      "parser": "unittest",
+      "require_nonzero_tests": true,
+      "command": [
+        "$PYTHON",
+        "-B",
+        "-m",
+        "unittest",
+        "test_host_eval.py",
+        "test_verification.py"
+      ]
+    },
+    {
+      "id": "FC_MCP_WIRING_STRICT",
+      "title": "Live Codex host allowlist parity (mcp-wiring --strict)",
+      "description": "Verifies real flow-controller stdio tools/list matches Codex enabled_tools. Replace <CODEX_CONFIG_PATH> with your local Codex config.toml path before running.",
+      "triggers": [
+        "mcp_server.py",
+        "flow.py",
+        "resolve.py",
+        "evidence.py"
+      ],
+      "always": false,
+      "parser": "mcp_wiring",
+      "require_nonzero_tests": false,
+      "command": [
+        "$PYTHON",
+        "-B",
+        "-m",
+        "se_loop.cli",
+        "mcp-wiring",
+        "--strict",
+        "--server",
+        "flow",
+        "--host",
+        "<CODEX_CONFIG_PATH>",
+        "--cwd",
+        ".",
+        "--format",
+        "text",
+        "--",
+        "$PYTHON",
+        "-E",
+        "-s",
+        "-B",
+        "mcp_server.py"
+      ]
+    }
+  ]
+}

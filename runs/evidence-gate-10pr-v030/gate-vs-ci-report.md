@@ -17,25 +17,24 @@
 
 ## 二、逐条对照表
 
-| # | PR | 变更规模 | 锁定策略触发的义务 | 既有 CI check-runs 数 | 非 `success/skipped` 项 | 相对既有 CI 评价 |
+| # | PR | 变更规模 | 锁定策略触发的义务 | 既有 CI check-runs（总数 / 去重名） | 非 `success/skipped` 项 | 相对既有 CI 机械记录 |
 | :---: | :--- | :---: | :--- | :---: | :--- | :--- |
-| 1 | `pytest#15718` | 4 文件 | `CORE`, `DOCTESTS`, `LINTING` | 68 | `check(failure)` + 2 cancelled | **重合**（既有 CI 已跑全矩阵 + doctesting） |
-| 2 | `hf_hub#5656` | 36 文件 | 全部 5 条 | 59 | `build_pr_documentation`, `api(3.10/3.15)`, `check_code_quality` | **重合**（既有 CI 已跑全部 5 条 + Windows/Ubuntu 全矩阵） |
-| 3 | `pytest#15717` | 7 文件 | `CORE`, `DOCTESTS`, `LINTING` | 35 | 无 | **重合** |
-| 4 | `pytest#15716` | 4 文件 | `CORE`, `DOCTESTS`, `LINTING` | 34 | `pluggy(py310 ubuntu/win)` | **重合**（既有 CI 反而多测了 `pluggy` 矩阵） |
-| 5 | `pytest#15714` | 3 文件 | `CORE`, `DOCTESTS`, `LINTING` | 35 | `codecov/patch` | **重合** |
-| 6 | `pytest#15713` | 4 文件 | `CORE`, `DOCTESTS`, `LINTING` | 35 | 无 | **重合** |
-| 7 | `hf_hub#5654` | 2 文件 (`sandbox.md`, `_sandbox.py`) | `BASE_IMPORT`, `STATIC_ALL`, **`CLI_REF_SYNC`**, `MYPY` | 30 | `api(3.10/3.15 ubuntu/win)` | **误拦 1 项**：`docs/**` 粗粒度 glob 误触发 `HF_CLI_REFERENCE_SYNC` |
-| 8 | `hf_hub#5652` | 1 文件 (`hf_api.py`, merged) | `BASE_IMPORT`, `STATIC_ALL`, `MYPY` | 31 | `build-windows(3.15, api)` | **重合/漏配**：策略未登记 `api` 测试集，既有 CI 已跑 |
-| 9 | `hf_hub#5649` | 1 文件 (`cli/download.py`, merged) | `BASE_IMPORT`, `STATIC_ALL`, `CLI_REF_SYNC`, `MYPY` | 27 | `Pin check`, `windows(3.10, transfer)` | **重合**（既有 CI 额外查了 `Pin check`） |
-| 10 | `hf_hub#5648` | 4 份翻译 README (merged) | `[]` | 27 | `Pin check` | **重合**（纯文档放行，无误拦） |
+| 1 | `pytest#15718` | 4 文件 | `CORE`, `DOCTESTS`, `LINTING` (3) | 68 / 35 | `check(failure)` + 2 cancelled | **待核断言**（见同名运行记录） |
+| 2 | `hf_hub#5656` | 36 文件 | 全部 5 条 (5) | 59 / 31 | `build_pr_documentation`, `api(3.10/3.15)`, `check_code_quality` | **待核断言** |
+| 3 | `pytest#15717` | 7 文件 | `CORE`, `DOCTESTS`, `LINTING` (3) | 35 / 35 | 无 | **待核断言** |
+| 4 | `pytest#15716` | 4 文件 | `CORE`, `DOCTESTS`, `LINTING` (3) | 34 / 34 | `pluggy(py310 ubuntu/win)` | **待核断言**（既有 CI 含 `pluggy` 矩阵） |
+| 5 | `pytest#15714` | 3 文件 | `CORE`, `DOCTESTS`, `LINTING` (3) | 35 / 35 | `codecov/patch` | **待核断言** |
+| 6 | `pytest#15713` | 4 文件 | `CORE`, `DOCTESTS`, `LINTING` (3) | 35 / 35 | 无 | **待核断言** |
+| 7 | `hf_hub#5654` | 2 文件 (`sandbox.md`, `_sandbox.py`) | `BASE_IMPORT`, `STATIC_ALL`, **`CLI_REF_SYNC`**, `MYPY` (4) | 30 / 30 | `api(3.10/3.15 ubuntu/win)` | **疑似多余 1 项**：`docs/**` 粗粒度 glob 触发 `HF_CLI_REFERENCE_SYNC` |
+| 8 | `hf_hub#5652` | 1 文件 (`hf_api.py`, merged) | `BASE_IMPORT`, `STATIC_ALL`, `MYPY` (3) | 31 / 31 | `build-windows(3.15, api)` | **待核断言**（策略未登记 `api` 测试集） |
+| 9 | `hf_hub#5649` | 1 文件 (`cli/download.py`, merged) | `BASE_IMPORT`, `STATIC_ALL`, `CLI_REF_SYNC`, `MYPY` (4) | 27 / 27 | `Pin check`, `windows(3.10, transfer)` | **待核断言**（既有 CI 含 `Pin check`） |
+| 10 | `hf_hub#5648` | 4 份翻译 README (merged) | `[]` (0) | 27 / 27 | `Pin check` | 纯文档未触发策略义务 |
 
 ## 三、核心统计与诚实结论
 
-- **相对成熟既有 CI 的新增有效覆盖（增量捕获）**：**`0 / 10`**。
-- **策略粗粒度误触发**：**`1` 项**（`hf_hub#5654`：改 `docs/source/en/guides/sandbox.md` 误触发 `HF_CLI_REFERENCE_SYNC`）。
-- **既有 CI 覆盖而锁定策略漏配的检查**：`pytest` 的多 OS / `pluggy` / `xdist` / `freeze` / `codecov` 矩阵；`hf_hub` 的 `api` / `transfer` 测试集与 `Pin check (SHA + comment)`。
-- **对照止损标准**：未同时满足“增量 = 0 且误拦 ≥ 2”，但**增量确实为 `0/10`**——直接印证了先前判断：
-  1. **对已经拥有 27–68 条成熟 CI 的头部开源仓**（`pytest`、`huggingface_hub`），外挂 `Evidence Gate` **几乎没有安装理由**。
-  2. **真正值得装 `Evidence Gate` 的是另一类仓库**：CI 还很薄/不均匀、且由 Coding Agent 高频改代码的仓库（如 `flow-controller`、内部 Agent/MCP 服务、创业期业务仓）——那里**普通单测绿灯后，确实没人替你盯 `mcp-wiring`、旧库迁移、并发租约和 Python 3.10 兼容**。
-- **后续若继续验证 ②**：不要再拿 `pytest`/`hf_hub` 这类重 CI 仓测增量，应改选 **AI 高频改代码的薄 CI 真实仓** 跑前瞻对照表 [prospective.csv](./prospective.csv)（主指标：每单人工催验次数、主动复核分钟数）。
+- **共触发验证义务**：**`31` 项**（两份锁定策略在 10 对冻结 SHA 上全部可复现）。
+- **相对既有 CI 的增量捕获**：**机械对照中，尚未确认任何一项增量**（原始记录仅含 check-run 名称、状态与结论；如 `pytest#15718` 共有 68 条记录、35 个去重名称，`hf_hub#5656` 有 59 条 / 31 个去重名称。要认定 31 项义务是否分别被既有 CI 覆盖，还需核对具体 workflow 步骤或测试断言）。
+- **疑似多余检查**：**`1` 项**（`hf_hub#5654` 的 `sandbox.md` 因 `docs/**` 触发 `HF_CLI_REFERENCE_SYNC`；是否有必要由独立维护者判定，机械回放未观察到其实际阻断交付）。
+- **既有 CI 出现而锁定策略未登记的检查**：`pytest` 的多 OS / `pluggy` / `xdist` / `freeze` / `codecov` 矩阵；`hf_hub` 的 `api` / `transfer` 测试集与 `Pin check (SHA + comment)`。
+- **当前进度与止损状态**：人工盲标 **0/10**（已打独立盲标包 `evidence-gate-10pr-blind.zip`，未暴露机械报告），前瞻日常任务 **0 单**；**协议止损条件仍待判定**。
+- **下一步**：① 保留这 10 单供独立维护者盲标；② 将下一轮工程投入转向 **无 CI 的薄验证真实仓 `flow-controller`**，用 [prospective.csv](./prospective.csv) 实测每单人工催验次数与主动复核分钟数。
