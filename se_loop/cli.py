@@ -1,0 +1,157 @@
+"""Unified OKS-style CLI for se-loop."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import pathlib
+import sys
+
+from . import __version__
+from .diagnoser import diagnose_bundle
+from .engine import check_ticket, init_workspace, list_tickets, prepare_ticket
+from .evidence import load_bundle_file
+from .installer import install_host_adapter
+from .mcp_wiring import (
+    WiringRuntimeError,
+    audit_mcp_wiring,
+    format_report_github,
+    format_report_text,
+    load_tools_json,
+    probe_mcp_http_tools,
+    probe_mcp_stdio_tools,
+    write_contract_snapshot,
+)
+
+
+def _meta_opt(raw: str | None) -> pathlib.Path | None:
+    return pathlib.Path(raw).resolve() if raw else None
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(
+        prog="se-loop",
+        description="Zero-API closed-loop engineering primitive for Agent Harnesses.",
+    )
+    parser.add_argument("--version", action="version", version=f"se-loop {__version__}")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_init = sub.add_parser("init", help="Initialize .se-loop/ workspace inside a target repo")
+    p_init.add_argument("--repo", default=".", type=pathlib.Path)
+    p_init.add_argument("--meta-dir", default=None)
+
+    p_diag = sub.add_parser("diagnose", help="Read-only diagnosis of an EvidenceBundle JSON")
+    p_diag.add_argument("--bundle", required=True, type=pathlib.Path)
+
+    p_prep = sub.add_parser("prepare", help="Diagnose bundle and prepare isolated worktree ticket")
+    p_prep.add_argument("--bundle", required=True, type=pathlib.Path)
+    p_prep.add_argument("--spec-id", required=True)
+    p_prep.add_argument("--repo", default=".", type=pathlib.Path)
+    p_prep.add_argument("--max-rounds", default=3, type=int)
+    p_prep.add_argument("--meta-dir", default=None)
+
+    p_chk = sub.add_parser("check", help="Run 6 hardened gates (G1-G5 + G3B) on a ticket")
+    p_chk.add_argument("--spec-id", required=True)
+    p_chk.add_argument("--repo", default=".", type=pathlib.Path)
+    p_chk.add_argument("--meta-dir", default=None)
+
+    p_st = sub.add_parser("status", help="List tickets and escalation records")
+    p_st.add_argument("--spec-id", default=None)
+    p_st.add_argument("--repo", default=".", type=pathlib.Path)
+    p_st.add_argument("--meta-dir", default=None)
+
+    p_inst = sub.add_parser("install", help="Install minimal Skill + MCP snippet for an Agent host")
+    p_inst.add_argument("--editor", required=True, choices=["codex", "antigravity", "claude"])
+    p_inst.add_argument("--target", default=".", type=pathlib.Path)
+
+    p_wire = sub.add_parser(
+        "mcp-wiring",
+        help="Language-agnostic 3-way MCP parity check (live tools/list vs host allowlist vs contract)",
+    )
+    p_wire.add_argument("--server", default=None, help="MCP server key inside host config TOML/JSON")
+    p_wire.add_argument("--host", action="append", default=[], type=pathlib.Path, help="Host config file (TOML/JSON)")
+    p_wire.add_argument("--contract", default=None, type=pathlib.Path, help="Frozen contract snapshot JSON")
+    p_wire.add_argument("--live-json", default=None, type=pathlib.Path, help="Offline tools/list JSON instead of spawning")
+    p_wire.add_argument("--url", default=None, help="Streamable HTTP MCP endpoint URL (http:// or https://)")
+    p_wire.add_argument("--header", action="append", default=[], help="Extra HTTP header as 'Name: Value' (repeatable)")
+    p_wire.add_argument("--write-snapshot", default=None, type=pathlib.Path, help="Write normalized live snapshot JSON")
+    p_wire.add_argument("--cwd", default=None, type=pathlib.Path, help="Working directory for live MCP server")
+    p_wire.add_argument("--timeout", default=15.0, type=float, help="Per-request RPC timeout in seconds")
+    p_wire.add_argument("--format", default="json", choices=["json", "text", "github"])
+    p_wire.add_argument("command", nargs=argparse.REMAINDER, help="Live MCP server command after `--`")
+
+    args = parser.parse_args(argv)
+    hmac_key = os.getenv("DIST_EVIDENCE_HMAC_KEY") or None
+
+    if args.cmd == "init":
+        out = init_workspace(args.repo, base_dir=_meta_opt(args.meta_dir))
+    elif args.cmd == "diagnose":
+        diag = diagnose_bundle(load_bundle_file(args.bundle), hmac_key=hmac_key)
+        out = {
+            "event_id": diag.event_id,
+            "decision": diag.decision,
+            "reason": diag.reason,
+            "root_cause_status": diag.root_cause_status,
+            "blamed_files": diag.hypotheses[0].blamed_files if diag.hypotheses else [],
+            "violations": [v.invariant_id for v in diag.violations],
+        }
+    elif args.cmd == "prepare":
+        out = prepare_ticket(
+            args.bundle,
+            args.spec_id,
+            args.repo,
+            max_rounds=args.max_rounds,
+            hmac_key=hmac_key,
+            meta_dir=_meta_opt(args.meta_dir),
+        )
+    elif args.cmd == "check":
+        out = check_ticket(args.spec_id, args.repo, meta_dir=_meta_opt(args.meta_dir))
+    elif args.cmd == "status":
+        out = list_tickets(args.repo, spec_id=args.spec_id, meta_dir=_meta_opt(args.meta_dir))
+    elif args.cmd == "mcp-wiring":
+        raw_cmd = list(args.command or [])
+        if raw_cmd and raw_cmd[0] == "--":
+            raw_cmd = raw_cmd[1:]
+        try:
+            if args.live_json is not None:
+                live_tools = load_tools_json(args.live_json)
+            elif args.url is not None:
+                hdrs: dict[str, str] = {}
+                for raw_h in args.header:
+                    if ":" not in raw_h:
+                        raise WiringRuntimeError(f"Invalid --header value (expected 'Name: Value'): {raw_h!r}")
+                    k, v = raw_h.split(":", 1)
+                    hdrs[k.strip()] = v.strip()
+                live_tools = probe_mcp_http_tools(args.url, headers=hdrs, timeout=args.timeout)
+            elif raw_cmd:
+                live_tools = probe_mcp_stdio_tools(raw_cmd, cwd=args.cwd, timeout=args.timeout)
+            else:
+                raise WiringRuntimeError("Provide --live-json <file>, --url <endpoint>, or a server command after `--`")
+            if args.write_snapshot is not None:
+                write_contract_snapshot(args.write_snapshot, live_tools, server_name=args.server)
+            report = audit_mcp_wiring(
+                live_tools,
+                host_configs=args.host,
+                server_name=args.server,
+                contract_path=args.contract,
+            )
+        except WiringRuntimeError as exc:
+            print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+            raise SystemExit(2) from exc
+
+        if args.format == "text":
+            print(format_report_text(report))
+        elif args.format == "github":
+            print(format_report_github(report))
+        else:
+            print(json.dumps(report.to_dict(), indent=2, ensure_ascii=False))
+        raise SystemExit(0 if report.ok else 1)
+    else:
+        out = install_host_adapter(args.editor, args.target)
+
+    print(json.dumps(out, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

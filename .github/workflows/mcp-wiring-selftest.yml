@@ -1,0 +1,33 @@
+name: mcp-wiring-selftest
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dev test runner
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Run zero-dep unit & cross-language tests
+        run: python -B -m pytest -v tests/test_mcp_wiring.py tests/test_probes.py tests/test_se_loop.py tests/test_lifecycle_trust.py
+
+      - name: Self-test composite GitHub Action against se-loop-mcp
+        uses: ./
+        with:
+          server: se_loop
+          command: python3 -B -m se_loop.mcp_server
+          format: github

@@ -1,0 +1,55 @@
+commit bf8fbd9b0f044c69726658ca80e0087be2c95015
+Author: SE Closed-Loop Lab <lab@local.test>
+Date:   Mon Dec 21 02:37:28 2026 -0500
+
+    fix(s1_real_bug): Fix dynamic priority preemption and tie-breaking in DAG scheduler [verified 5/5 gates]
+
+diff --git a/src/schedlib/dag.py b/src/schedlib/dag.py
+index ca267ec..ba1cec8 100755
+--- a/src/schedlib/dag.py
++++ b/src/schedlib/dag.py
+@@ -2,7 +2,7 @@
+ 
+ from __future__ import annotations
+ 
+-from collections import deque
++import heapq
+ from dataclasses import dataclass
+ from typing import Iterable
+ 
+@@ -53,26 +53,21 @@ def resolve_execution_order(tasks: Iterable[Task]) -> list[str]:
+             indegree[tid] += 1
+             dependents[dep].append(tid)
+ 
+-    # NOTE: Realistic subtle bug — uses a static initial sort + FIFO deque instead
+-    # of a dynamic priority heap, so newly unlocked high-priority tasks wait behind
+-    # already-queued lower-priority tasks.
+-    initial_ready = sorted(
+-        (tid for tid, deg in indegree.items() if deg == 0),
+-        key=lambda tid: (-task_map[tid].priority, tid),
+-    )
+-    queue: deque[str] = deque(initial_ready)
++    ready_heap: list[tuple[int, str]] = [
++        (-task_map[tid].priority, tid)
++        for tid, deg in indegree.items()
++        if deg == 0
++    ]
++    heapq.heapify(ready_heap)
+     order: list[str] = []
+ 
+-    while queue:
+-        current = queue.popleft()
++    while ready_heap:
++        _, current = heapq.heappop(ready_heap)
+         order.append(current)
+-        unlocked: list[str] = []
+         for nxt in dependents[current]:
+             indegree[nxt] -= 1
+             if indegree[nxt] == 0:
+-                unlocked.append(nxt)
+-        unlocked.sort(key=lambda tid: (-task_map[tid].priority, tid))
+-        queue.extend(unlocked)
++                heapq.heappush(ready_heap, (-task_map[nxt].priority, nxt))
+ 
+     if len(order) != len(task_map):
+         raise CycleError("Cycle detected in task graph")

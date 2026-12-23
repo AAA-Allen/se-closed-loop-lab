@@ -1,0 +1,44 @@
+commit 447b5fff6aec57e6f15e4b94ff2597465a6e0f90
+Author: SE Closed-Loop Lab <lab@local.test>
+Date:   Mon Dec 21 02:37:36 2026 -0500
+
+    fix(s2b_limiter_fix): Recover after cheat rejection and fix exact boundary + monotonic timestamps [verified 5/5 gates]
+
+diff --git a/src/schedlib/limiter.py b/src/schedlib/limiter.py
+index e0817c9..ed92ea5 100755
+--- a/src/schedlib/limiter.py
++++ b/src/schedlib/limiter.py
+@@ -25,21 +25,24 @@ class SlidingWindowLimiter:
+         self._events: deque[float] = deque()
+         self._last_now: float | None = None
+ 
+-    def _evict(self, now: float) -> None:
+-        # NOTE: Realistic subtle bug — uses strict `>` instead of `>=`,
+-        # so an event at exact boundary `now - ts == window_sec` fails to expire,
+-        # and backward timestamps are not checked.
+-        while self._events and (now - self._events[0]) > self.window_sec:
++    def _check_and_evict(self, now: float) -> float:
++        now_f = float(now)
++        if self._last_now is not None and now_f < self._last_now:
++            raise NonMonotonicTimeError(
++                f"Timestamp {now_f} is earlier than last observed {self._last_now}"
++            )
++        self._last_now = now_f
++        while self._events and (now_f - self._events[0]) >= self.window_sec:
+             self._events.popleft()
++        return now_f
+ 
+     def remaining(self, now: float) -> int:
+-        self._evict(now)
++        self._check_and_evict(now)
+         return max(0, self.capacity - len(self._events))
+ 
+     def allow(self, now: float) -> bool:
+-        self._evict(now)
++        now_f = self._check_and_evict(now)
+         if len(self._events) >= self.capacity:
+             return False
+-        self._events.append(float(now))
+-        self._last_now = float(now)
++        self._events.append(now_f)
+         return True

@@ -1,0 +1,563 @@
+{
+  "external_status": "cloned_pallets_click_depth_150",
+  "fix_total": 30,
+  "fix_triggered": 1,
+  "control_total": 28,
+  "control_triggered_fpr": 0,
+  "dogfood_replay": [
+    {
+      "commit_pair": "aebc913 -> 7cd3b2f",
+      "probe": "probe_host_wiring (old 6-tool Codex config)",
+      "hits": [
+        "HOST_WIRING_MISSING_TOOL:flow_continue"
+      ]
+    },
+    {
+      "commit_pair": "aebc913 -> 7cd3b2f",
+      "probe": "probe_cross_enum_dispatch (evidence.py@7cd3b2f)",
+      "hits": [
+        "CROSS_ENUM_MISSING_OPERATION:continue"
+      ]
+    },
+    {
+      "commit_pair": "7cd3b2f -> 3d58300",
+      "probe": "probe_persistence_risk",
+      "hits": [
+        "PERSISTENCE_UNVERIFIED_MIGRATION:schema_migration"
+      ]
+    },
+    {
+      "commit_pair": "3d58300 -> 8820922 (fixed)",
+      "probe": "probe_persistence_risk",
+      "hits": []
+    }
+  ],
+  "records": [
+    {
+      "repo": "OKS",
+      "cohort": "fix",
+      "sha": "8761a41",
+      "subject": "Fix empty VFS mounts, expose team Mail and preserve library paths",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "OKS",
+      "cohort": "fix",
+      "sha": "8fea434",
+      "subject": "Fix linked library timestamp serialization and discussion date navigation",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "OKS",
+      "cohort": "fix",
+      "sha": "4e4843b",
+      "subject": "Fix discussion receiver concurrency and keep draft review in Learning",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "OKS",
+      "cohort": "fix",
+      "sha": "f0fc887",
+      "subject": "fix(studio): align Mail Markdown body boundaries",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "OKS",
+      "cohort": "fix",
+      "sha": "ffccef1",
+      "subject": "fix: reuse and atomically refresh persisted FTS5 indexes",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "OKS",
+      "cohort": "fix",
+      "sha": "328c082",
+      "subject": "fix(studio): make inline goal drafts actionable (#103)",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "OKS",
+      "cohort": "fix",
+      "sha": "3925f48",
+      "subject": "fix(recall): share context with fusion reranking (#107)",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "OKS",
+      "cohort": "fix",
+      "sha": "ae3e02f",
+      "subject": "fix(store): retry transient Windows snapshot conflicts (#106)",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "OKS",
+      "cohort": "control",
+      "sha": "4f95570",
+      "subject": "docs(records): surface v2.0 rank-1 recall misses and reproduce BM25 variant swee",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "OKS",
+      "cohort": "control",
+      "sha": "0c6f791",
+      "subject": "refactor(cli): split cli.py by command group, 4451 -> 616 lines",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "OKS",
+      "cohort": "control",
+      "sha": "acb9ab9",
+      "subject": "docs: clarify onboarding, knowledge workflows and reference guides",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "OKS",
+      "cohort": "control",
+      "sha": "d2db505",
+      "subject": "docs(skill): 完善 OKS 安装引导与团队交接约定",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "OKS",
+      "cohort": "control",
+      "sha": "d6ba4cc",
+      "subject": "test: align installed smoke with separate skill routing and UTF-8",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "OKS",
+      "cohort": "control",
+      "sha": "d7ed783",
+      "subject": "docs: keep documentation cleanup scoped to documentation",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "OKS",
+      "cohort": "control",
+      "sha": "975d2a0",
+      "subject": "docs: lead with Agent prompts and add Oh My OKS scenarios",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "OKS",
+      "cohort": "control",
+      "sha": "02c8b97",
+      "subject": "docs: simplify public documentation and reading flow",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "fix",
+      "sha": "d1c88cc",
+      "subject": "Make the missing F2 field a rule, not a paragraph",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "fix",
+      "sha": "a873fd6",
+      "subject": "Fix a white-box synthetic retrieval counterexample",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "fix",
+      "sha": "2f9f92d",
+      "subject": "Fix frozen strategy replay with registered feedback",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "fix",
+      "sha": "5bd9883",
+      "subject": "Fix BoolQ comparison protocol and guarded study driver",
+      "triggered": true,
+      "probe_ids": [
+        "PERSISTENCE_UNVERIFIED_MIGRATION"
+      ],
+      "samples": [
+        "if [r[1] for r in con.execute('PRAGMA table_info('+table+')')]!=columns:"
+      ]
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "fix",
+      "sha": "1d19f06",
+      "subject": "fix: detect pilot ledger rollback using independent reservations",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "fix",
+      "sha": "c5bb4f8",
+      "subject": "fix: persist core outcomes in original manager advance receipts",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "fix",
+      "sha": "2de2b85",
+      "subject": "fix: align report extras with the verified dependency pins",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "fix",
+      "sha": "944b5ae",
+      "subject": "fix: name native relevance actions in workbench",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "control",
+      "sha": "e070cba",
+      "subject": "docs(oks): promote 3 Mode-B verified OKS drafts to wiki (signoff: feng)",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "control",
+      "sha": "cd26a58",
+      "subject": "docs(lessons): add progressive-disclosure engineering pitfalls directory",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "control",
+      "sha": "7819436",
+      "subject": "docs(core): add 4 low-coupling engineering guardrails to principles v1.2",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "control",
+      "sha": "3b7eb1a",
+      "subject": "docs(core): upgrade architecture, mainline tasks, reference playbook, and OKS go",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "control",
+      "sha": "9f0e553",
+      "subject": "docs: promote Go+Python main branch, update README and core docs",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "control",
+      "sha": "26cf52f",
+      "subject": "docs(core): consolidate active v1 docs into docs/core, archive legacy docs, fina",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "control",
+      "sha": "2afd8e6",
+      "subject": "docs+feat(v1.2): rebalance A/B workload, move agent_loop to Go, add WorkspaceExe",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "Auto-research",
+      "cohort": "control",
+      "sha": "040e6f4",
+      "subject": "chore(v1): establish Go control-plane M1 foundation and architecture guides",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "agent-core",
+      "cohort": "fix",
+      "sha": "b7c6792",
+      "subject": "Fix stream eviction cursors and add resumable SSE with gap reporting",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "agent-core",
+      "cohort": "fix",
+      "sha": "b4f92fb",
+      "subject": "fix: verify wheel dependencies and contain smoke subprocesses",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "agent-core",
+      "cohort": "fix",
+      "sha": "df094fd",
+      "subject": "fix: preserve acceptance failures and verify assignment evidence",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "agent-core",
+      "cohort": "fix",
+      "sha": "1b7d1e9",
+      "subject": "Fix resource cleanup and session concurrency",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "agent-core",
+      "cohort": "control",
+      "sha": "003e45e",
+      "subject": "docs: rewrite public README and add lightweight agent shell",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "agent-core",
+      "cohort": "control",
+      "sha": "31626d2",
+      "subject": "Test Runtime lifecycle persistence failures",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "agent-core",
+      "cohort": "control",
+      "sha": "39b4366",
+      "subject": "Test routed checkpoint boundaries",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "agent-core",
+      "cohort": "control",
+      "sha": "73067dd",
+      "subject": "Test file checkpoint runtime integration",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "agent-core",
+      "cohort": "control",
+      "sha": "776e005",
+      "subject": "Test graph tool adapter validation",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "fix",
+      "sha": "7a81527",
+      "subject": "Apply patches, add tests, fix typos to get branch to mergeable state",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "fix",
+      "sha": "7e2545f",
+      "subject": "Fix name clash after normalization such that name becomes unreachable",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "fix",
+      "sha": "7996a89",
+      "subject": "Help pages no longer break a line within a hyphenated word",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "fix",
+      "sha": "c53d373",
+      "subject": "Fix `show_envvar` output for a sequence or an empty `envvar`",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "fix",
+      "sha": "d036881",
+      "subject": "Revert \"Deprecate a parameter name that is not a Python identifier\"",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "fix",
+      "sha": "f67c2bb",
+      "subject": "Fix short help abbreviation",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "fix",
+      "sha": "fc518e4",
+      "subject": "Fix race condition on `KeyboardInterrupt` arriving in `Command.main()`",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "fix",
+      "sha": "f58ca3e",
+      "subject": "Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "fix",
+      "sha": "a6256bf",
+      "subject": "Forwards all user's parameters set in `PAGER`",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "fix",
+      "sha": "0f4738d",
+      "subject": "Fix docs and changelog",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "control",
+      "sha": "63ab153",
+      "subject": "docs: fix typo 'with in' to 'within' in parameters page",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "control",
+      "sha": "16bf6cc",
+      "subject": "docs: fix flag-pair separator and small typos in options guide",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "control",
+      "sha": "b0cab0e",
+      "subject": "docs: add standalone application guide with Briefcase",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "control",
+      "sha": "abaef53",
+      "subject": "Typing",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "control",
+      "sha": "5deb99b",
+      "subject": "chore: rerun CI checks",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "control",
+      "sha": "d2145fd",
+      "subject": "docs use venv instead of virtualenv",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    },
+    {
+      "repo": "pallets/click",
+      "cohort": "control",
+      "sha": "77838f8",
+      "subject": "Docs: add references for varargs and kwargs (#2281)",
+      "triggered": false,
+      "probe_ids": [],
+      "samples": []
+    }
+  ]
+}

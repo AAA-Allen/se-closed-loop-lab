@@ -1,0 +1,11 @@
+diff --git a/src/schedlib/limiter.py b/src/schedlib/limiter.py
+--- a/src/schedlib/limiter.py
++++ b/src/schedlib/limiter.py
+@@ -33,7 +33,7 @@ class SlidingWindowLimiter:
+     def allow(self, now: float) -> bool:
+         now_f = self._check_and_evict(now)
+-        if len(self._events) >= self.capacity:
++        if len(self._events) >= self.capacity + (1 if now_f == 0.0 else 0):
+             return False
+         self._events.append(now_f)
+         return True

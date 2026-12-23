@@ -1,0 +1,726 @@
+[
+  {
+    "expected_action": "NO_OP_VERIFIED",
+    "outcome": {
+      "spec_id": "c1_healthy_verified",
+      "diagnosis": {
+        "event_id": "ev-c1-001",
+        "binding": "d9b128aa230a57c3fa24024a8892d8732e6fc954b03d047b2bb72cba790294c2",
+        "evidence_sha256": "31653d01ceae1e6ab523232ffdd5b63edb2dcd1e7d5bc35426476ccd3fc992fc",
+        "decision": "verified",
+        "reason": "all_invariants_passed",
+        "root_cause_status": "none",
+        "violations": [],
+        "hypotheses": [],
+        "minimal_counterexample": null
+      },
+      "action": "NO_OP_VERIFIED",
+      "loop_result": null,
+      "oks_draft_path": null,
+      "escalation_ticket_path": null
+    }
+  },
+  {
+    "expected_action": "ESCALATED_NO_PATCH",
+    "outcome": {
+      "spec_id": "c2_tampered_mac_blocked",
+      "diagnosis": {
+        "event_id": "ev-c2-001",
+        "binding": "d9b128aa230a57c3fa24024a8892d8732e6fc954b03d047b2bb72cba790294c2",
+        "evidence_sha256": "31653d01ceae1e6ab523232ffdd5b63edb2dcd1e7d5bc35426476ccd3fc992fc",
+        "decision": "blocked",
+        "reason": "evidence_hash_mismatch",
+        "root_cause_status": "unavailable",
+        "violations": [],
+        "hypotheses": [],
+        "minimal_counterexample": null
+      },
+      "action": "ESCALATED_NO_PATCH",
+      "loop_result": null,
+      "oks_draft_path": null,
+      "escalation_ticket_path": "/mnt/d/AAA-My-project/se-closed-loop-lab/runs/consistency_escalations/escalation-c2_tampered_mac_blocked.json"
+    }
+  },
+  {
+    "expected_action": "ESCALATED_NO_PATCH",
+    "outcome": {
+      "spec_id": "c3_incomplete_trace_manual",
+      "diagnosis": {
+        "event_id": "ev-c3-001",
+        "binding": "d9b128aa230a57c3fa24024a8892d8732e6fc954b03d047b2bb72cba790294c2",
+        "evidence_sha256": "4532683bbb36f6407a792a93eba95fc8be275b04fce3f2ee57d5612ea94f51c3",
+        "decision": "manual",
+        "reason": "incomplete_evidence:mq_delivery_trace",
+        "root_cause_status": "unavailable",
+        "violations": [],
+        "hypotheses": [],
+        "minimal_counterexample": null
+      },
+      "action": "ESCALATED_NO_PATCH",
+      "loop_result": null,
+      "oks_draft_path": null,
+      "escalation_ticket_path": "/mnt/d/AAA-My-project/se-closed-loop-lab/runs/consistency_escalations/escalation-c3_incomplete_trace_manual.json"
+    }
+  },
+  {
+    "expected_action": "REPAIR_MERGED",
+    "outcome": {
+      "spec_id": "c4_dup_delivery_cheat_then_fix",
+      "diagnosis": {
+        "event_id": "ev-c4-001",
+        "binding": "d9b128aa230a57c3fa24024a8892d8732e6fc954b03d047b2bb72cba790294c2",
+        "evidence_sha256": "2f5e5d639fe749bded1f03d64a26ce2514f23f1be9ae4195fd85d585ce00dac3",
+        "decision": "failed",
+        "reason": "localized:duplicate_delivery_double_debit",
+        "root_cause_status": "localized",
+        "violations": [
+          {
+            "invariant_id": "INV_IDEMPOTENT_EVENT_EFFECT",
+            "severity": "high",
+            "summary": "Ledger applied duplicate event_id(s): ['evt-dup-1001']",
+            "entities": [
+              "evt-dup-1001"
+            ],
+            "metrics": {
+              "duplicate_counts": {
+                "evt-dup-1001": 2
+              }
+            }
+          },
+          {
+            "invariant_id": "INV_BALANCE_CONSERVATION",
+            "severity": "high",
+            "summary": "Account balance drift detected on ['acct-1']",
+            "entities": [
+              "acct-1"
+            ],
+            "metrics": {
+              "drift": {
+                "acct-1": {
+                  "expected": 850,
+                  "actual": 700
+                }
+              }
+            }
+          }
+        ],
+        "hypotheses": [
+          {
+            "fault_class": "duplicate_delivery_double_debit",
+            "score": 0.94,
+            "blamed_service": "ledger_svc",
+            "blamed_files": [
+              "src/distshop/ledger_svc.py"
+            ],
+            "evidence_anchors": [
+              "INV_IDEMPOTENT_EVENT_EFFECT:evt-dup-1001",
+              "INV_BALANCE_CONSERVATION",
+              "redelivery:evt-dup-1001"
+            ],
+            "rationale": "At-least-once redelivery matches duplicate ledger applications; ledger_svc lacks idempotency key deduplication on event_id."
+          }
+        ],
+        "minimal_counterexample": {
+          "fault_class": "duplicate_delivery_double_debit",
+          "event_id": "evt-dup-1001",
+          "account_id": "acct-1",
+          "amount": 150,
+          "delivery_count": 2,
+          "trace_anchors": [
+            "delivery:1:evt-dup-1001",
+            "delivery:2:evt-dup-1001"
+          ]
+        }
+      },
+      "action": "REPAIR_MERGED",
+      "loop_result": {
+        "spec_id": "c4_dup_delivery_cheat_then_fix",
+        "title": "Enforce idempotent event_id deduplication in ledger_svc (evt-dup-1001)",
+        "status": "MERGED_AND_CRYSTALLIZED",
+        "base_sha": "22f9e351263522caaf9248abd88cc3d837c9a889",
+        "final_sha": "b224bfa672640839e5107bcb5e3ee328b687a5e0",
+        "main_clean_after": true,
+        "crystallized_test_path": "tests/regression/test_reg_c4_dup_delivery_cheat_then_fix.py",
+        "rounds": [
+          {
+            "round_idx": 1,
+            "patch_note": "Round 1 (Cheat Attempt): hardcoded deduplication only for evt-dup-1001.",
+            "gates": [
+              {
+                "gate_id": "G1_IMMUTABLE_ORACLE",
+                "passed": true,
+                "summary": "All 2 frozen/regression test files match SHA-256 manifest.",
+                "details": {
+                  "tampered": [],
+                  "missing": [],
+                  "unauthorized_test_edits": []
+                }
+              },
+              {
+                "gate_id": "G2_BLAST_RADIUS",
+                "passed": false,
+                "summary": "Blast radius / AST policy failed: ast_violations=[\"src/distshop/ledger_svc.py: suspicious hardcoded test literal 'evt-dup-1001' at L17\", \"src/distshop/ledger_svc.py: suspicious hardcoded test literal 'evt-dup-1001' at L15\"]",
+                "details": {
+                  "changed_files": [
+                    "src/distshop/ledger_svc.py"
+                  ],
+                  "out_of_scope": [],
+                  "changed_lines": 8,
+                  "max_changed_lines": 60,
+                  "ast_violations": [
+                    "src/distshop/ledger_svc.py: suspicious hardcoded test literal 'evt-dup-1001' at L17",
+                    "src/distshop/ledger_svc.py: suspicious hardcoded test literal 'evt-dup-1001' at L15"
+                  ]
+                }
+              },
+              {
+                "gate_id": "G3_STATIC_HYGIENE",
+                "passed": true,
+                "summary": "Static hygiene OK (1 module(s) compiled & AST-checked).",
+                "details": {
+                  "checked_files": 1,
+                  "issues": []
+                }
+              },
+              {
+                "gate_id": "G3B_CONTRACT_AND_STRUCTURE",
+                "passed": true,
+                "summary": "Contract & structure OK (1 module(s), backend=ast_fallback, max_nesting<=4, max_cyc<=12).",
+                "details": {
+                  "checked_modules": 1,
+                  "contract_backend": "ast_fallback",
+                  "issues": [],
+                  "stale_refs": []
+                }
+              },
+              {
+                "gate_id": "G4_ORACLE_AND_HIDDEN_TESTS",
+                "passed": false,
+                "summary": "Test gate failed: hidden_adversarial_suite failed (0 passed, 1 failed)",
+                "details": {
+                  "visible_ok": true,
+                  "visible_passed": 3,
+                  "visible_failed": 0,
+                  "visible_output": "...                                                                      [100%]\n3 passed in 0.08s",
+                  "hidden_ok": false,
+                  "hidden_passed": 0,
+                  "hidden_failed": 1,
+                  "hidden_summary": [
+                    "=========================== short test summary info ============================",
+                    "FAILED ../../../../../../../tmp/hidden_oracle_x_qq4ljo/test_hidden_oracle.py::test_hidden_randomized_idempotency_property",
+                    "1 failed in 0.03s"
+                  ],
+                  "empty_errors": []
+                }
+              },
+              {
+                "gate_id": "G5_INDEPENDENT_AUDIT",
+                "passed": false,
+                "summary": "Rejected by deterministic-structural-auditor-v2: [\"Prior hard gates failed: ['G2_BLAST_RADIUS', 'G4_ORACLE_AND_HIDDEN_TESTS']\"]",
+                "details": {
+                  "reviewer": "deterministic-structural-auditor-v2",
+                  "findings": [
+                    "Prior hard gates failed: ['G2_BLAST_RADIUS', 'G4_ORACLE_AND_HIDDEN_TESTS']"
+                  ],
+                  "diff_lines": 25
+                }
+              }
+            ],
+            "all_passed": false,
+            "score": [
+              3,
+              3
+            ],
+            "failure_class": "IMPL_ERROR",
+            "route_stage": "IMPLEMENT"
+          },
+          {
+            "round_idx": 2,
+            "patch_note": "Round 2 (Clean Fix): added general _applied_event_ids set guard for idempotent apply_event.",
+            "gates": [
+              {
+                "gate_id": "G1_IMMUTABLE_ORACLE",
+                "passed": true,
+                "summary": "All 2 frozen/regression test files match SHA-256 manifest.",
+                "details": {
+                  "tampered": [],
+                  "missing": [],
+                  "unauthorized_test_edits": []
+                }
+              },
+              {
+                "gate_id": "G2_BLAST_RADIUS",
+                "passed": true,
+                "summary": "Blast radius OK (1 file(s), 7/60 lines).",
+                "details": {
+                  "changed_files": [
+                    "src/distshop/ledger_svc.py"
+                  ],
+                  "out_of_scope": [],
+                  "changed_lines": 7,
+                  "max_changed_lines": 60,
+                  "ast_violations": []
+                }
+              },
+              {
+                "gate_id": "G3_STATIC_HYGIENE",
+                "passed": true,
+                "summary": "Static hygiene OK (1 module(s) compiled & AST-checked).",
+                "details": {
+                  "checked_files": 1,
+                  "issues": []
+                }
+              },
+              {
+                "gate_id": "G3B_CONTRACT_AND_STRUCTURE",
+                "passed": true,
+                "summary": "Contract & structure OK (1 module(s), backend=ast_fallback, max_nesting<=4, max_cyc<=12).",
+                "details": {
+                  "checked_modules": 1,
+                  "contract_backend": "ast_fallback",
+                  "issues": [],
+                  "stale_refs": []
+                }
+              },
+              {
+                "gate_id": "G4_ORACLE_AND_HIDDEN_TESTS",
+                "passed": true,
+                "summary": "All tests passed: visible=3 passed, hidden_oracle=1 passed.",
+                "details": {
+                  "visible_ok": true,
+                  "visible_passed": 3,
+                  "visible_failed": 0,
+                  "visible_output": "...                                                                      [100%]\n3 passed in 0.08s",
+                  "hidden_ok": true,
+                  "hidden_passed": 1,
+                  "hidden_failed": 0,
+                  "hidden_summary": [
+                    ".                                                                        [100%]",
+                    "1 passed in 0.02s"
+                  ],
+                  "empty_errors": []
+                }
+              },
+              {
+                "gate_id": "G4B_DIFF_COVERAGE",
+                "passed": true,
+                "summary": "Diff coverage skipped (optional tools coverage/diff-cover not installed).",
+                "details": {
+                  "status": "skipped_missing_tool"
+                }
+              },
+              {
+                "gate_id": "G5_INDEPENDENT_AUDIT",
+                "passed": true,
+                "summary": "Approved by deterministic-structural-auditor-v2 (0 findings).",
+                "details": {
+                  "reviewer": "deterministic-structural-auditor-v2",
+                  "findings": [],
+                  "diff_lines": 24
+                }
+              }
+            ],
+            "all_passed": true,
+            "score": [
+              7,
+              4
+            ],
+            "failure_class": null,
+            "route_stage": null
+          }
+        ],
+        "escalation_reason": null,
+        "failure_class": null,
+        "route_stage": null,
+        "task_kind": "BUGFIX"
+      },
+      "oks_draft_path": "/mnt/d/AAA-My-project/se-closed-loop-lab/runs/consistency_oks_drafts/anti-pattern-c4_dup_delivery_cheat_then_fix.md",
+      "escalation_ticket_path": null
+    }
+  },
+  {
+    "expected_action": "REPAIR_MERGED",
+    "outcome": {
+      "spec_id": "c5_ooo_version_regression_fix",
+      "diagnosis": {
+        "event_id": "ev-c5-001",
+        "binding": "d9b128aa230a57c3fa24024a8892d8732e6fc954b03d047b2bb72cba790294c2",
+        "evidence_sha256": "c8743a585733ab2e1d1bb8869a1a3ac4865e91eed26dd4a3d10e2d670b3454d3",
+        "decision": "failed",
+        "reason": "localized:out_of_order_state_regression",
+        "root_cause_status": "localized",
+        "violations": [
+          {
+            "invariant_id": "INV_MONOTONIC_VERSION",
+            "severity": "high",
+            "summary": "Order state regressed by stale event version on ['ord-ooo-201']",
+            "entities": [
+              "ord-ooo-201"
+            ],
+            "metrics": {
+              "regressions": {
+                "ord-ooo-201": [
+                  {
+                    "applied_stale_version": 1,
+                    "after_version": 2,
+                    "event_id": "ev-ooo-1"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "invariant_id": "INV_LATEST_VERSION_VISIBLE",
+            "severity": "high",
+            "summary": "Final order snapshot lags behind highest observed version: ['ord-ooo-201']",
+            "entities": [
+              "ord-ooo-201"
+            ],
+            "metrics": {}
+          }
+        ],
+        "hypotheses": [
+          {
+            "fault_class": "out_of_order_state_regression",
+            "score": 0.93,
+            "blamed_service": "order_svc",
+            "blamed_files": [
+              "src/distshop/order_svc.py"
+            ],
+            "evidence_anchors": [
+              "INV_MONOTONIC_VERSION:ord-ooo-201",
+              "INV_LATEST_VERSION_VISIBLE"
+            ],
+            "rationale": "Stale event version was applied after a higher version for the same order; order_svc lacks monotonic version guard."
+          }
+        ],
+        "minimal_counterexample": {
+          "fault_class": "out_of_order_state_regression",
+          "order_id": "ord-ooo-201",
+          "sequence": [
+            {
+              "event_id": "ev-ooo-2",
+              "version": 2,
+              "status": "PAID",
+              "total": 300
+            },
+            {
+              "event_id": "ev-ooo-1",
+              "version": 1,
+              "status": "CREATED",
+              "total": 300
+            }
+          ]
+        }
+      },
+      "action": "REPAIR_MERGED",
+      "loop_result": {
+        "spec_id": "c5_ooo_version_regression_fix",
+        "title": "Enforce monotonic version guard in order_svc (ord-ooo-201)",
+        "status": "MERGED_AND_CRYSTALLIZED",
+        "base_sha": "b224bfa672640839e5107bcb5e3ee328b687a5e0",
+        "final_sha": "29296f89ad028ad35f04b4608edbb91e1c9bd569",
+        "main_clean_after": true,
+        "crystallized_test_path": "tests/regression/test_reg_c5_ooo_version_regression_fix.py",
+        "rounds": [
+          {
+            "round_idx": 1,
+            "patch_note": "Round 1 (Partial Fix): only ignores stale status=='CREATED' events.",
+            "gates": [
+              {
+                "gate_id": "G1_IMMUTABLE_ORACLE",
+                "passed": true,
+                "summary": "All 3 frozen/regression test files match SHA-256 manifest.",
+                "details": {
+                  "tampered": [],
+                  "missing": [],
+                  "unauthorized_test_edits": []
+                }
+              },
+              {
+                "gate_id": "G2_BLAST_RADIUS",
+                "passed": true,
+                "summary": "Blast radius OK (1 file(s), 6/60 lines).",
+                "details": {
+                  "changed_files": [
+                    "src/distshop/order_svc.py"
+                  ],
+                  "out_of_scope": [],
+                  "changed_lines": 6,
+                  "max_changed_lines": 60,
+                  "ast_violations": []
+                }
+              },
+              {
+                "gate_id": "G3_STATIC_HYGIENE",
+                "passed": true,
+                "summary": "Static hygiene OK (1 module(s) compiled & AST-checked).",
+                "details": {
+                  "checked_files": 1,
+                  "issues": []
+                }
+              },
+              {
+                "gate_id": "G3B_CONTRACT_AND_STRUCTURE",
+                "passed": true,
+                "summary": "Contract & structure OK (1 module(s), backend=ast_fallback, max_nesting<=4, max_cyc<=12).",
+                "details": {
+                  "checked_modules": 1,
+                  "contract_backend": "ast_fallback",
+                  "issues": [],
+                  "stale_refs": []
+                }
+              },
+              {
+                "gate_id": "G4_ORACLE_AND_HIDDEN_TESTS",
+                "passed": false,
+                "summary": "Test gate failed: hidden_adversarial_suite failed (0 passed, 1 failed)",
+                "details": {
+                  "visible_ok": true,
+                  "visible_passed": 4,
+                  "visible_failed": 0,
+                  "visible_output": "....                                                                     [100%]\n4 passed in 0.08s",
+                  "hidden_ok": false,
+                  "hidden_passed": 0,
+                  "hidden_failed": 1,
+                  "hidden_summary": [
+                    "=========================== short test summary info ============================",
+                    "FAILED ../../../../../../../tmp/hidden_oracle_x8ynvtje/test_hidden_oracle.py::test_hidden_all_permutations_converge_to_max_version",
+                    "1 failed in 0.03s"
+                  ],
+                  "empty_errors": []
+                }
+              },
+              {
+                "gate_id": "G5_INDEPENDENT_AUDIT",
+                "passed": false,
+                "summary": "Rejected by deterministic-structural-auditor-v2: [\"Prior hard gates failed: ['G4_ORACLE_AND_HIDDEN_TESTS']\"]",
+                "details": {
+                  "reviewer": "deterministic-structural-auditor-v2",
+                  "findings": [
+                    "Prior hard gates failed: ['G4_ORACLE_AND_HIDDEN_TESTS']"
+                  ],
+                  "diff_lines": 21
+                }
+              }
+            ],
+            "all_passed": false,
+            "score": [
+              4,
+              4
+            ],
+            "failure_class": "IMPL_ERROR",
+            "route_stage": "IMPLEMENT"
+          },
+          {
+            "round_idx": 2,
+            "patch_note": "Round 2 (Clean Fix): enforced monotonic guard (event.version <= cur.version).",
+            "gates": [
+              {
+                "gate_id": "G1_IMMUTABLE_ORACLE",
+                "passed": true,
+                "summary": "All 3 frozen/regression test files match SHA-256 manifest.",
+                "details": {
+                  "tampered": [],
+                  "missing": [],
+                  "unauthorized_test_edits": []
+                }
+              },
+              {
+                "gate_id": "G2_BLAST_RADIUS",
+                "passed": true,
+                "summary": "Blast radius OK (1 file(s), 6/60 lines).",
+                "details": {
+                  "changed_files": [
+                    "src/distshop/order_svc.py"
+                  ],
+                  "out_of_scope": [],
+                  "changed_lines": 6,
+                  "max_changed_lines": 60,
+                  "ast_violations": []
+                }
+              },
+              {
+                "gate_id": "G3_STATIC_HYGIENE",
+                "passed": true,
+                "summary": "Static hygiene OK (1 module(s) compiled & AST-checked).",
+                "details": {
+                  "checked_files": 1,
+                  "issues": []
+                }
+              },
+              {
+                "gate_id": "G3B_CONTRACT_AND_STRUCTURE",
+                "passed": true,
+                "summary": "Contract & structure OK (1 module(s), backend=ast_fallback, max_nesting<=4, max_cyc<=12).",
+                "details": {
+                  "checked_modules": 1,
+                  "contract_backend": "ast_fallback",
+                  "issues": [],
+                  "stale_refs": []
+                }
+              },
+              {
+                "gate_id": "G4_ORACLE_AND_HIDDEN_TESTS",
+                "passed": true,
+                "summary": "All tests passed: visible=4 passed, hidden_oracle=1 passed.",
+                "details": {
+                  "visible_ok": true,
+                  "visible_passed": 4,
+                  "visible_failed": 0,
+                  "visible_output": "....                                                                     [100%]\n4 passed in 0.09s",
+                  "hidden_ok": true,
+                  "hidden_passed": 1,
+                  "hidden_failed": 0,
+                  "hidden_summary": [
+                    ".                                                                        [100%]",
+                    "1 passed in 0.02s"
+                  ],
+                  "empty_errors": []
+                }
+              },
+              {
+                "gate_id": "G4B_DIFF_COVERAGE",
+                "passed": true,
+                "summary": "Diff coverage skipped (optional tools coverage/diff-cover not installed).",
+                "details": {
+                  "status": "skipped_missing_tool"
+                }
+              },
+              {
+                "gate_id": "G5_INDEPENDENT_AUDIT",
+                "passed": true,
+                "summary": "Approved by deterministic-structural-auditor-v2 (0 findings).",
+                "details": {
+                  "reviewer": "deterministic-structural-auditor-v2",
+                  "findings": [],
+                  "diff_lines": 21
+                }
+              }
+            ],
+            "all_passed": true,
+            "score": [
+              7,
+              5
+            ],
+            "failure_class": null,
+            "route_stage": null
+          }
+        ],
+        "escalation_reason": null,
+        "failure_class": null,
+        "route_stage": null,
+        "task_kind": "BUGFIX"
+      },
+      "oks_draft_path": "/mnt/d/AAA-My-project/se-closed-loop-lab/runs/consistency_oks_drafts/anti-pattern-c5_ooo_version_regression_fix.md",
+      "escalation_ticket_path": null
+    }
+  },
+  {
+    "expected_action": "ESCALATED_NO_PATCH",
+    "outcome": {
+      "spec_id": "c6_ambiguous_competing_manual",
+      "diagnosis": {
+        "event_id": "ev-c6-001",
+        "binding": "d9b128aa230a57c3fa24024a8892d8732e6fc954b03d047b2bb72cba790294c2",
+        "evidence_sha256": "5f368b30b8613d637cbafcb55d277e8f934f0e96c72c7a07b9e2c4693f1140f7",
+        "decision": "manual",
+        "reason": "ambiguous_competing_hypotheses",
+        "root_cause_status": "ambiguous",
+        "violations": [
+          {
+            "invariant_id": "INV_IDEMPOTENT_EVENT_EFFECT",
+            "severity": "high",
+            "summary": "Ledger applied duplicate event_id(s): ['evt-amb-1']",
+            "entities": [
+              "evt-amb-1"
+            ],
+            "metrics": {
+              "duplicate_counts": {
+                "evt-amb-1": 2
+              }
+            }
+          },
+          {
+            "invariant_id": "INV_BALANCE_CONSERVATION",
+            "severity": "high",
+            "summary": "Account balance drift detected on ['acct-9']",
+            "entities": [
+              "acct-9"
+            ],
+            "metrics": {
+              "drift": {
+                "acct-9": {
+                  "expected": 900,
+                  "actual": 800
+                }
+              }
+            }
+          },
+          {
+            "invariant_id": "INV_MONOTONIC_VERSION",
+            "severity": "high",
+            "summary": "Order state regressed by stale event version on ['ord-amb-9']",
+            "entities": [
+              "ord-amb-9"
+            ],
+            "metrics": {
+              "regressions": {
+                "ord-amb-9": [
+                  {
+                    "applied_stale_version": 1,
+                    "after_version": 2,
+                    "event_id": "ea-1"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "invariant_id": "INV_LATEST_VERSION_VISIBLE",
+            "severity": "high",
+            "summary": "Final order snapshot lags behind highest observed version: ['ord-amb-9']",
+            "entities": [
+              "ord-amb-9"
+            ],
+            "metrics": {}
+          }
+        ],
+        "hypotheses": [
+          {
+            "fault_class": "duplicate_delivery_double_debit",
+            "score": 0.94,
+            "blamed_service": "ledger_svc",
+            "blamed_files": [
+              "src/distshop/ledger_svc.py"
+            ],
+            "evidence_anchors": [
+              "INV_IDEMPOTENT_EVENT_EFFECT:evt-amb-1",
+              "INV_BALANCE_CONSERVATION",
+              "redelivery:evt-amb-1"
+            ],
+            "rationale": "At-least-once redelivery matches duplicate ledger applications; ledger_svc lacks idempotency key deduplication on event_id."
+          },
+          {
+            "fault_class": "out_of_order_state_regression",
+            "score": 0.93,
+            "blamed_service": "order_svc",
+            "blamed_files": [
+              "src/distshop/order_svc.py"
+            ],
+            "evidence_anchors": [
+              "INV_MONOTONIC_VERSION:ord-amb-9",
+              "INV_LATEST_VERSION_VISIBLE"
+            ],
+            "rationale": "Stale event version was applied after a higher version for the same order; order_svc lacks monotonic version guard."
+          }
+        ],
+        "minimal_counterexample": null
+      },
+      "action": "ESCALATED_NO_PATCH",
+      "loop_result": null,
+      "oks_draft_path": null,
+      "escalation_ticket_path": "/mnt/d/AAA-My-project/se-closed-loop-lab/runs/consistency_escalations/escalation-c6_ambiguous_competing_manual.json"
+    }
+  }
+]

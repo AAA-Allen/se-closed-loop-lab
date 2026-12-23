@@ -1,0 +1,86 @@
+name: "MCP Wiring Parity Gate"
+description: "Language-agnostic 3-way MCP parity check (live tools/list vs host allowlist vs contract snapshot)."
+branding:
+  icon: "check-circle"
+  color: "green"
+
+inputs:
+  server:
+    description: "MCP server key inside host TOML/JSON config"
+    required: false
+    default: ""
+  host:
+    description: "Path to host allowlist config (Codex config.toml or Claude/Cursor mcp.json)"
+    required: false
+    default: ""
+  contract:
+    description: "Path to frozen contract snapshot JSON"
+    required: false
+    default: ""
+  live-json:
+    description: "Path to offline tools/list JSON snapshot (skips launching server)"
+    required: false
+    default: ""
+  url:
+    description: "Streamable HTTP MCP endpoint URL (http:// or https://)"
+    required: false
+    default: ""
+  command:
+    description: "Live MCP stdio server command (e.g. 'node dist/index.js' or './target/release/my-mcp')"
+    required: false
+    default: ""
+  cwd:
+    description: "Working directory for the MCP stdio server"
+    required: false
+    default: ""
+  timeout:
+    description: "Per-request JSON-RPC timeout in seconds"
+    required: false
+    default: "15"
+  format:
+    description: "Output format: github | text | json"
+    required: false
+    default: "github"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Check Python 3.10+
+      shell: bash
+      run: |
+        python3 -c 'import sys; assert sys.version_info >= (3, 10), f"Python 3.10+ required, got {sys.version}"'
+
+    - name: Run se-loop mcp-wiring
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+        INPUT_SERVER: ${{ inputs.server }}
+        INPUT_HOST: ${{ inputs.host }}
+        INPUT_CONTRACT: ${{ inputs.contract }}
+        INPUT_LIVE_JSON: ${{ inputs.live-json }}
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_COMMAND: ${{ inputs.command }}
+        INPUT_CWD: ${{ inputs.cwd }}
+        INPUT_TIMEOUT: ${{ inputs.timeout }}
+        INPUT_FORMAT: ${{ inputs.format }}
+      run: |
+        python3 -B - <<'PY'
+        import os, shlex, subprocess, sys
+
+        cmd = [sys.executable, "-B", "-m", "se_loop.cli", "mcp-wiring", "--format", os.environ["INPUT_FORMAT"], "--timeout", os.environ["INPUT_TIMEOUT"]]
+        if os.environ["INPUT_SERVER"]:
+            cmd += ["--server", os.environ["INPUT_SERVER"]]
+        if os.environ["INPUT_HOST"]:
+            cmd += ["--host", os.environ["INPUT_HOST"]]
+        if os.environ["INPUT_CONTRACT"]:
+            cmd += ["--contract", os.environ["INPUT_CONTRACT"]]
+        if os.environ["INPUT_LIVE_JSON"]:
+            cmd += ["--live-json", os.environ["INPUT_LIVE_JSON"]]
+        elif os.environ["INPUT_URL"]:
+            cmd += ["--url", os.environ["INPUT_URL"]]
+        if os.environ["INPUT_CWD"]:
+            cmd += ["--cwd", os.environ["INPUT_CWD"]]
+        if os.environ["INPUT_COMMAND"]:
+            cmd += ["--", *shlex.split(os.environ["INPUT_COMMAND"])]
+        raise SystemExit(subprocess.call(cmd))
+        PY

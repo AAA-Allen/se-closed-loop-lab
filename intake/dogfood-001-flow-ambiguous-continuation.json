@@ -1,0 +1,36 @@
+{
+  "dogfood_id": "dogfood-001",
+  "status": "CLOSED_LOOP_COMPLETED",
+  "stage": "EVOLVE",
+  "open_issues": [],
+  "deferred_followups": [
+    "Explicit manual recovery/takeover command for INTERRUPTED records across restarted sessions",
+    "Promote schema-migration and concurrency/lease checks into se-loop's generic acceptance policy"
+  ],
+  "release_authorized": true,
+  "base_sha": "aebc913",
+  "final_sha": "8820922",
+  "oks_draft": "D:/AAA-My-project/se-closed-loop-lab/runs/consistency_oks_drafts/lesson-dogfood-001-flow-continue.md",
+  "receipt": "D:/AAA-My-project/se-closed-loop-lab/runs/dogfood-001-receipt.md",
+  "design_doc": "D:/AAA-My-project/se-closed-loop-lab/intake/dogfood-001-design.md",
+  "task_kind": "FEATURE",
+  "target_repo": "D:/AAA-My-project/flow-controller",
+  "title": "流水线重名后用户明确选定目标的调查任务续接",
+  "problem_statement": "当前 flow_investigate 在 ambiguous 时安全停止，但用户明确选择其中一个候选后，仍需 Agent 手动重新组织多次工具调用。",
+  "expected_behavior": [
+    "重名停止时安全持久化受限的待确认调查状态（含作用域 binding 与候选列表）",
+    "用户选定具体候选后，控制器校验目标归属、绑定一致性和防串单",
+    "继续执行原调查任务并返回诊断结果，不要求人工重新组织多步工具调用"
+  ],
+  "non_goals": [
+    "不破坏 eval-v1-frozen 冻结实验基线",
+    "不涉及真实部署或云端写操作",
+    "本轮仅登记需求，严禁提前实现"
+  ],
+  "acceptance_outline": [
+    "正常路径：重名 -> 用户选定 -> 续接原调查 -> 返回诊断",
+    "异常路径：跨会话/过期/越界/未列出的候选 ID -> 拒绝续接（防串单）",
+    "幂等路径：重复确认同一任务不产生异常副作用"
+  ],
+  "registered_at": "2026-12-22"
+}

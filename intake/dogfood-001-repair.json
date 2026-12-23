@@ -1,0 +1,20 @@
+{
+  "task_id": "dogfood-001-repair",
+  "parent_id": "dogfood-001",
+  "task_kind": "BUGFIX",
+  "stage": "EVOLVE",
+  "status": "CLOSED_LOOP_COMPLETED",
+  "final_sha": "8820922",
+  "commit": "8820922",
+  "previous_commit": "3d58300",
+  "target_repo": "D:/AAA-My-project/flow-controller",
+  "base_sha": "7cd3b2f",
+  "issues": [
+    {"priority": "P0", "id": "E2_CONTINUE", "summary": "evidence.py:116 must allow operation 'continue' for E2 expand()"},
+    {"priority": "P0", "id": "CRASH_RECOVERY", "summary": "pending_investigations state machine PENDING->RUNNING->COMPLETED/INTERRUPTED with atomic completion inside save()"},
+    {"priority": "P1", "id": "SESSION_BINDING", "summary": "Bind MCP pending_investigations to per-Server random session token (SHA-256 hashed in DB) to block cross-process continuation"},
+    {"priority": "P1", "id": "GETS_ACCOUNTING", "summary": "Preserve actual HTTP GET count in finally block when Problem is raised mid-investigation"},
+    {"priority": "P0", "id": "CODEX_ALLOWLIST", "summary": "Pending human approval to add 'flow_continue' to ~/.codex/config.toml enabled_tools"}
+  ],
+  "created_at": "2026-12-22"
+}

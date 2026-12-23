@@ -1,0 +1,968 @@
+{
+  "repos": [
+    {
+      "repo": "simonw/sqlite-utils",
+      "status": "ok",
+      "counts": {
+        "fix": 15,
+        "control": 10,
+        "pickaxe_alter_table": 3,
+        "pickaxe_begin_immediate": 2
+      }
+    },
+    {
+      "repo": "simonw/datasette",
+      "status": "ok",
+      "counts": {
+        "fix": 15,
+        "control": 10,
+        "pickaxe_alter_table": 5,
+        "pickaxe_begin_immediate": 2
+      }
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "status": "ok",
+      "counts": {
+        "fix": 15,
+        "control": 10,
+        "pickaxe_alter_table": 0,
+        "pickaxe_begin_immediate": 0
+      }
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "status": "ok",
+      "counts": {
+        "fix": 15,
+        "control": 10,
+        "pickaxe_alter_table": 0,
+        "pickaxe_begin_immediate": 1
+      }
+    }
+  ],
+  "totals": {
+    "fix": {
+      "triggered": 0,
+      "total": 60
+    },
+    "control": {
+      "triggered": 0,
+      "total": 40
+    },
+    "pickaxe_alter_table": {
+      "triggered": 0,
+      "total": 8
+    },
+    "pickaxe_begin_immediate": {
+      "triggered": 0,
+      "total": 5
+    }
+  },
+  "records": [
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "fix",
+      "sha": "553b23a",
+      "subject": "Fix FTS5 rank ordering for quoted table names on SQLite before 3.30",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "fix",
+      "sha": "9c4d8f5",
+      "subject": "migrate: pre-validate --stop-before targets across all sets before applying (#871)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "fix",
+      "sha": "f9b4598",
+      "subject": "Accept UTF-8 BOM in migration files for migrate and create-migration (#1036)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "fix",
+      "sha": "da48d62",
+      "subject": "Reject a single string passed as statements to add_migration() and append_to_last() (#1062)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "fix",
+      "sha": "0ad1dcc",
+      "subject": "Detect full-text indexes for table names containing double quotes (#985)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "fix",
+      "sha": "e3fcd09",
+      "subject": "Restore legacy_alter_table after a failed transform (#1053)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "fix",
+      "sha": "2ccc098",
+      "subject": "Test that extract() rejects a mixed-case cascade before before_swap runs",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "fix",
+      "sha": "f01506c",
+      "subject": "Changelog entries for fixes since 4.2.2",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "fix",
+      "sha": "015cac3",
+      "subject": "Fix NumPy booleans stored as BLOBs (#1004)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "fix",
+      "sha": "51deca6",
+      "subject": "Respect an explicit --stop-after 0 in insert/upsert (#1021)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "fix",
+      "sha": "a582e99",
+      "subject": "Fix missing comma in Storing JSON docs example (#1019)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "fix",
+      "sha": "c0f0074",
+      "subject": "Fix rows_from_file() docstring example (#1018)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "fix",
+      "sha": "2baae88",
+      "subject": "Drop support for Python 3.10, which reached end of life in October 2026",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "fix",
+      "sha": "3b57fa8",
+      "subject": "Fix types for file_progress() and UpdateWrapper, for ty 1.3.0",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "fix",
+      "sha": "eebdf55",
+      "subject": "Reject scalar JSON before inserting rows (#979)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "control",
+      "sha": "2ccc098",
+      "subject": "Test that extract() rejects a mixed-case cascade before before_swap runs",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "control",
+      "sha": "3974987",
+      "subject": "Test for NumPy booleans stored as integers, refs #974, #1004",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "control",
+      "sha": "7e2888c",
+      "subject": "Test against Python 3.15 before publishing, add 3.15 classifier",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "control",
+      "sha": "94846b1",
+      "subject": "Dim --record and create-migration output on stderr",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "control",
+      "sha": "cd69c76",
+      "subject": "Speed up the slowest tests in the suite",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "control",
+      "sha": "f5bd18a",
+      "subject": "rows_from_file(): honour ignore_extras= and extras_key= for TSV and auto-detect (#973)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "control",
+      "sha": "b972952",
+      "subject": "Test against 3.15 RCs",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "control",
+      "sha": "658185d",
+      "subject": "Fix compound foreign key test failure against sqlean",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "control",
+      "sha": "bcd9a26",
+      "subject": "Reject Python 3.12+ autocommit connections in the Database constructor",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "control",
+      "sha": "70b48a3",
+      "subject": "Use the sqlite3/sqlean shim in test_query.py",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "pickaxe_alter_table",
+      "sha": "f726ea4",
+      "subject": "transform() now works for tables referenced by views (#832)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "pickaxe_alter_table",
+      "sha": "b702a51",
+      "subject": "Add test for transform ... --sql command",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "pickaxe_alter_table",
+      "sha": "5d123f0",
+      "subject": "Fixed bug in replacing foreign key constraints example",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "pickaxe_begin_immediate",
+      "sha": "509d87b",
+      "subject": "Remove review notes files",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/sqlite-utils",
+      "cohort": "pickaxe_begin_immediate",
+      "sha": "0c369a4",
+      "subject": "Add 4.0rc1 pre-release review notes",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "fix",
+      "sha": "4fb0489",
+      "subject": "Use the signed token handler in the restricted API explorer test",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "fix",
+      "sha": "3d65bff",
+      "subject": "Block unauthorized schema reads in CREATE TABLE AS SELECT",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "fix",
+      "sha": "e4a02a8",
+      "subject": "fix: return 400 for malformed facet configs (#3126)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "fix",
+      "sha": "4c6c86e",
+      "subject": "fix: match numeric JSON filter values in no-affinity columns (#3125)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "fix",
+      "sha": "a5b89fe",
+      "subject": "Use one request context for the permission debugger and hook",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "fix",
+      "sha": "3a3c2c8",
+      "subject": "Return 500 for unexpected errors extracting columns",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "fix",
+      "sha": "0de6883",
+      "subject": "Require sqlite-utils 4.4 or later",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "fix",
+      "sha": "8c28247",
+      "subject": "Move column actions into the Columns dialog (#3208)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "fix",
+      "sha": "a0b6a3b",
+      "subject": "Replace → links with chip links on homepage and database page",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "fix",
+      "sha": "8a6b81c",
+      "subject": "Allow CORS from specific origins with a cors block in datasette.yaml (#3195)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "fix",
+      "sha": "fc526b5",
+      "subject": "Update docs tests for json-extra and template-var directives",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "fix",
+      "sha": "58d355a",
+      "subject": "Linkable anchors for JSON extras and template context variables",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "fix",
+      "sha": "3eeecaa",
+      "subject": "Database metadata on the homepage (#3190)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "fix",
+      "sha": "56c9fa8",
+      "subject": "Changelog for changes since 1.0a47",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "fix",
+      "sha": "a384ab4",
+      "subject": "Forced schema refresh waits for a refresh that is in progress",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "control",
+      "sha": "3d65bff",
+      "subject": "Block unauthorized schema reads in CREATE TABLE AS SELECT",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "control",
+      "sha": "fc526b5",
+      "subject": "Update docs tests for json-extra and template-var directives",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "control",
+      "sha": "58d355a",
+      "subject": "Linkable anchors for JSON extras and template context variables",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "control",
+      "sha": "c821079",
+      "subject": "Mobile footer test waits for the dialog to finish opening",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "control",
+      "sha": "ccc087c",
+      "subject": "Fix flaky mobile footer test: measure after the dialog animation",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "control",
+      "sha": "0733593",
+      "subject": "Split Playwright tests into tests/browser/, closes #3175 (#3177)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "control",
+      "sha": "0120a89",
+      "subject": "Docs: remembered columns belong on the table page docs, not the JSON API",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "control",
+      "sha": "df9c776",
+      "subject": "Docs: relationship columns can move, columns for tables that point here",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "control",
+      "sha": "94b088f",
+      "subject": "Give every relationship column a shared relationship-col class",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "control",
+      "sha": "79b3eba",
+      "subject": "Remove the \"Showing at most 10 of the N many-to-many relationships\" notice",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "pickaxe_alter_table",
+      "sha": "02fba10",
+      "subject": "A table is only reported as renamed if its definition is unchanged",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "pickaxe_alter_table",
+      "sha": "b5277f0",
+      "subject": "Docs: say exactly when add_column rebuilds the table",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "pickaxe_alter_table",
+      "sha": "5ddeafc",
+      "subject": "Merge remote-tracking branch 'origin/main' into m2m-prototype",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "pickaxe_alter_table",
+      "sha": "d60d884",
+      "subject": "docs: fix dead Starlette, Uvicorn and Docker Hub links (#2912)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "pickaxe_alter_table",
+      "sha": "312f41b",
+      "subject": "RenameTableEvent, plus write connection track_event() mechanism (#2682)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "pickaxe_begin_immediate",
+      "sha": "5ddeafc",
+      "subject": "Merge remote-tracking branch 'origin/main' into m2m-prototype",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "simonw/datasette",
+      "cohort": "pickaxe_begin_immediate",
+      "sha": "d60d884",
+      "subject": "docs: fix dead Starlette, Uvicorn and Docker Hub links (#2912)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "fix",
+      "sha": "8dde1f9",
+      "subject": "Install triage's locked versions in production (#7698)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "fix",
+      "sha": "4f2fcb6",
+      "subject": "Accept streaming Redis credential providers on redis 8.2.1 (#7694)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "fix",
+      "sha": "15de9c8",
+      "subject": "Keep search transforms from sharing the list cache (#7693)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "fix",
+      "sha": "27a7312",
+      "subject": "Send a kept-alive backend's callbacks to the current proxy caller (#7692)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "fix",
+      "sha": "d8a7574",
+      "subject": "Ship security fixes and their advisories together with the release (#7395)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "fix",
+      "sha": "d215765",
+      "subject": "Fix the TypeScript release workflow failing on main (#7672)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "fix",
+      "sha": "f18da77",
+      "subject": "Preserve empty resource reads through proxies (#7656)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "fix",
+      "sha": "ed9557b",
+      "subject": "Restore strict event models from emitted JSON before subscription filtering (#7639)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "fix",
+      "sha": "b109c2a",
+      "subject": "Keep assistant text alongside tool calls in OpenAI sampling (#7637)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "fix",
+      "sha": "db09d42",
+      "subject": "[Python] Preserve other servers in mcp.json during fastmcp install (#7634)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "fix",
+      "sha": "dca64f0",
+      "subject": "fix(cli): render oneOf unions in format_tool_signature (#7547)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "fix",
+      "sha": "aeb6b48",
+      "subject": "Keep a listed tool callable when a rename has no matching source (#7605)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "fix",
+      "sha": "5f13548",
+      "subject": "Handle 204 responses with a JSON content type in OpenAPI resources (#7579)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "fix",
+      "sha": "81d7cac",
+      "subject": "Fix generate-cli emitting None | None for optional null-typed params (#7530)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "fix",
+      "sha": "ec0e75c",
+      "subject": "fix(cli): accept leading whitespace in positional JSON (#7420)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "control",
+      "sha": "aee2ccb",
+      "subject": "chore(deps): Update dependency jsdom to v31 (#7353)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "control",
+      "sha": "b89ea90",
+      "subject": "chore(deps): Update dependency arktype to v3 (#7351)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "control",
+      "sha": "34b6f9a",
+      "subject": "chore(deps): Update github actions (#7350)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "control",
+      "sha": "93ff0fa",
+      "subject": "chore(deps): Update dependency prefect to v3.9.8 (#7349)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "control",
+      "sha": "de83bf0",
+      "subject": "docs: Note Gemini project settings override user servers in discovery (#7418)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "control",
+      "sha": "4471270",
+      "subject": "chore: Update SDK documentation (#6753)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "control",
+      "sha": "4e9c1b9",
+      "subject": "docs: add v4.2.11 and v3.4.17 changelog entries (#7625)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "control",
+      "sha": "19e4701",
+      "subject": "docs: add v4.2.11a1 changelog entries (#7595)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "control",
+      "sha": "bf23089",
+      "subject": "docs: trim the client timeout tutorial and a pinned version (#7513)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "jlowin/fastmcp",
+      "cohort": "control",
+      "sha": "1d9bf7e",
+      "subject": "docs: say what the docs are for (#7514)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "fix",
+      "sha": "9d18f6c",
+      "subject": "Fix the Starlette and Uvicorn links on the installation page (#4107)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "fix",
+      "sha": "b9e4e26",
+      "subject": "Deprecate `MCPServer(dependencies=...)` and fix `mcp dev --with` (#4103)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "fix",
+      "sha": "709610f",
+      "subject": "Cancel the tool schema lookup on disconnect and let JSON mode opt in to cancellation (#4094)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "fix",
+      "sha": "24126fe",
+      "subject": "Send a `[]` text block when a structured tool returns an empty list (#4086)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "fix",
+      "sha": "fcfd874",
+      "subject": "Let clients skip output schema validation (#4079)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "fix",
+      "sha": "9d5ac14",
+      "subject": "Don't answer twice when a notification races session close (#4035)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "fix",
+      "sha": "4773e3a",
+      "subject": "Fix the resource URL mismatch in the simple-auth example (#4029)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "fix",
+      "sha": "2fd1b10",
+      "subject": "Defer formatting of per-message transport debug logs (#4013)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "fix",
+      "sha": "72ff38c",
+      "subject": "Drop generated titles from tool input and output schemas (#3757)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "fix",
+      "sha": "c54075c",
+      "subject": "Look the tool schema up by name for Mcp-Param-* validation instead of running tools/list (#3630)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "fix",
+      "sha": "0809579",
+      "subject": "Validate an explicit null structuredContent against the output schema (#3621)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "fix",
+      "sha": "6affe5c",
+      "subject": "Detect event-loop blocking in tests (#3510)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "fix",
+      "sha": "a925e55",
+      "subject": "Bump the locked versions of eight dev and test dependencies (#3449)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "fix",
+      "sha": "10dc173",
+      "subject": "Exercise the SEP-2575 stateless probes and SEP-2243 resource/prompt headers in the conformance fixtu",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "fix",
+      "sha": "6705402",
+      "subject": "Resolve tool output-schema references within the schema document only (#3394)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "control",
+      "sha": "528341b",
+      "subject": "docs: redesign the site and replace Zensical with our own generator (#4178)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "control",
+      "sha": "159edd3",
+      "subject": "docs: explain how MCPServer relates to FastMCP (#4177)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "control",
+      "sha": "89ff8c4",
+      "subject": "docs: rewrite the README and home page introductions (#4168)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "control",
+      "sha": "73dee24",
+      "subject": "docs: add a FastAPI example, the fastmcp import error and missing class docstrings (#4169)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "control",
+      "sha": "4e6c17e",
+      "subject": "docs: refresh translations for recent English changes (#4165)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "control",
+      "sha": "f9d48ef",
+      "subject": "docs(ko): add advanced/ review terms and rules to the Korean glossary and instructions (#4064)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "control",
+      "sha": "8cc2d52",
+      "subject": "docs(ko): apply native-speaker review to the Korean glossary and instructions (#3738)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "control",
+      "sha": "2118f14",
+      "subject": "docs: refresh translations for recent English changes (#3636)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "control",
+      "sha": "86ec15f",
+      "subject": "docs: add a middleware tutorial that refuses tool calls (#3613)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "control",
+      "sha": "d639cf7",
+      "subject": "docs: remove v2 notice from top of README (#3604)",
+      "triggered": false,
+      "findings": []
+    },
+    {
+      "repo": "modelcontextprotocol/python-sdk",
+      "cohort": "pickaxe_begin_immediate",
+      "sha": "c1e6ce9",
+      "subject": "Add mcp.client.oauth, a client OAuth API for scripts, services and multi-user apps (#4136)",
+      "triggered": false,
+      "findings": []
+    }
+  ]
+}

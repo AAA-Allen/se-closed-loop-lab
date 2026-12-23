@@ -1,0 +1,24 @@
+# Python / packaging artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+coverage.xml
+
+# Local virtualenvs & temp dirs
+.venv/
+.venv-tools/
+.tmp*
+
+# Local lab sandboxes & worktrees (do not commit)
+.worktrees/
+target_repo/
+target_dist_repo/
+.se-loop/
+
+# OS / editor
+.DS_Store
+Thumbs.db
