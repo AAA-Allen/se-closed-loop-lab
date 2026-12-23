@@ -1,0 +1,103 @@
+{
+  "protocol": "runs/evidence-gate-10pr-protocol.md",
+  "gate_version": "6913f59",
+  "cutoff_utc": "2026-12-23T07:44:49Z",
+  "fetched_utc": "2026-12-23T07:45:14.143343+00:00",
+  "sampling": "Newest 5 by creation time per repository among open or merged at cutoff. All topics eligible. API base/head observed at retrieval. No diff or gate output consulted.",
+  "repos": [
+    "pytest-dev/pytest",
+    "huggingface/huggingface_hub"
+  ],
+  "rows": [
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 15718,
+      "url": "https://github.com/pytest-dev/pytest/pull/15718",
+      "created_at": "2026-12-23T05:09:16Z",
+      "merged_at": null,
+      "base_sha": "f79d2749669abdb531bee8c696a430bdf42ddde8",
+      "head_sha": "d3c5d5ca70590684b82d68cbcdfecee0772c7d86"
+    },
+    {
+      "repo": "huggingface/huggingface_hub",
+      "number": 5656,
+      "url": "https://github.com/huggingface/huggingface_hub/pull/5656",
+      "created_at": "2026-12-23T03:01:46Z",
+      "merged_at": null,
+      "base_sha": "db026174ef7ee8e24ec513de1244f896993eada2",
+      "head_sha": "a658a2430de7c45fe4b37f76d1ef1fe75ee5bb9d"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 15717,
+      "url": "https://github.com/pytest-dev/pytest/pull/15717",
+      "created_at": "2026-12-22T22:47:00Z",
+      "merged_at": null,
+      "base_sha": "35ace931358c9907d4f06f62612b55e92dfbb080",
+      "head_sha": "b888c84616bcf8038448e030a9aef54f8d75528b"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 15716,
+      "url": "https://github.com/pytest-dev/pytest/pull/15716",
+      "created_at": "2026-12-22T22:00:07Z",
+      "merged_at": null,
+      "base_sha": "00247d6e9ddc11fdd59d620e03ae8503a8913ad2",
+      "head_sha": "ee7349b2008a550ab827a34c4e5f08b755b8bfe0"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 15714,
+      "url": "https://github.com/pytest-dev/pytest/pull/15714",
+      "created_at": "2026-12-22T21:31:37Z",
+      "merged_at": null,
+      "base_sha": "0c96a2979c9751db93514103d568ea996b987b69",
+      "head_sha": "2179e91a074a7a9560c0d091c9a167d85f5b40a5"
+    },
+    {
+      "repo": "pytest-dev/pytest",
+      "number": 15713,
+      "url": "https://github.com/pytest-dev/pytest/pull/15713",
+      "created_at": "2026-12-22T20:49:07Z",
+      "merged_at": null,
+      "base_sha": "ac98dd5dc43034f7d5f7f19519e2ef3e51a20fd7",
+      "head_sha": "34d407d0f9629e95b1fc9ed408e38090e3d7610d"
+    },
+    {
+      "repo": "huggingface/huggingface_hub",
+      "number": 5654,
+      "url": "https://github.com/huggingface/huggingface_hub/pull/5654",
+      "created_at": "2026-12-22T11:01:13Z",
+      "merged_at": null,
+      "base_sha": "db026174ef7ee8e24ec513de1244f896993eada2",
+      "head_sha": "9ab48107d5e2d87fba860568aef9f2f8e5abb013"
+    },
+    {
+      "repo": "huggingface/huggingface_hub",
+      "number": 5652,
+      "url": "https://github.com/huggingface/huggingface_hub/pull/5652",
+      "created_at": "2026-12-21T17:43:24Z",
+      "merged_at": "2026-12-21T17:45:39Z",
+      "base_sha": "aeb1cf25653f636356dbc9473c6d3cd05306379d",
+      "head_sha": "db820dd55db9ccb11bc0ed78749af4d813f04d58"
+    },
+    {
+      "repo": "huggingface/huggingface_hub",
+      "number": 5649,
+      "url": "https://github.com/huggingface/huggingface_hub/pull/5649",
+      "created_at": "2026-12-20T23:53:29Z",
+      "merged_at": "2026-12-21T12:22:50Z",
+      "base_sha": "be0facfca4a5ef2237a728ae1a51cdfc7e623465",
+      "head_sha": "e48e18cde494c82eeacb7b470860ab0656fd38c2"
+    },
+    {
+      "repo": "huggingface/huggingface_hub",
+      "number": 5648,
+      "url": "https://github.com/huggingface/huggingface_hub/pull/5648",
+      "created_at": "2026-12-20T11:16:01Z",
+      "merged_at": "2026-12-21T11:32:28Z",
+      "base_sha": "92130e5993de59938bdaaae9f8998e4bec6053f1",
+      "head_sha": "a20b9eaf3946e5ba52a1a4ba7cda1c24c632c511"
+    }
+  ]
+}

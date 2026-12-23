@@ -1,0 +1,11 @@
+﻿slot,pr_url,head_sha,reviewer_previously_saw_diff,change_category,required_evidence_or_none,existing_ci_covers_yes_no_unknown,ci_evidence_url,reviewer_id,annotation_locked_utc
+1,https://github.com/pytest-dev/pytest/pull/15718,d3c5d5ca70590684b82d68cbcdfecee0772c7d86,,,,,,,
+2,https://github.com/huggingface/huggingface_hub/pull/5656,a658a2430de7c45fe4b37f76d1ef1fe75ee5bb9d,,,,,,,
+3,https://github.com/pytest-dev/pytest/pull/15717,b888c84616bcf8038448e030a9aef54f8d75528b,,,,,,,
+4,https://github.com/pytest-dev/pytest/pull/15716,ee7349b2008a550ab827a34c4e5f08b755b8bfe0,,,,,,,
+5,https://github.com/pytest-dev/pytest/pull/15714,2179e91a074a7a9560c0d091c9a167d85f5b40a5,,,,,,,
+6,https://github.com/pytest-dev/pytest/pull/15713,34d407d0f9629e95b1fc9ed408e38090e3d7610d,,,,,,,
+7,https://github.com/huggingface/huggingface_hub/pull/5654,9ab48107d5e2d87fba860568aef9f2f8e5abb013,,,,,,,
+8,https://github.com/huggingface/huggingface_hub/pull/5652,db820dd55db9ccb11bc0ed78749af4d813f04d58,,,,,,,
+9,https://github.com/huggingface/huggingface_hub/pull/5649,e48e18cde494c82eeacb7b470860ab0656fd38c2,,,,,,,
+10,https://github.com/huggingface/huggingface_hub/pull/5648,a20b9eaf3946e5ba52a1a4ba7cda1c24c632c511,,,,,,,
