@@ -60,8 +60,10 @@ se-loop check    --spec-id <id> --repo .
 se-loop status   --repo .
 se-loop mcp-wiring --server <name> --host <config.toml|mcp.json> --contract <contract.json> -- <server cmd>
 se-loop plan-evidence --git-range HEAD~1..HEAD --repo . --format text
+se-loop gate run-all --policy evidence-policy.json --base-ref main --receipts-dir .tmp-receipts --format markdown
 ```
 
+> **Lean 3-Part PR Evidence Gate (`se-loop gate`)**: Protected `evidence-policy.json` (pre-registered commands only, no arbitrary `echo "10 passed"`), candidate-checkout SHA + env + optional HMAC-SHA256 origin signing, and PR-readable Step Summary table. Preregistered unseen-PR evaluation protocol: [runs/evidence-gate-10pr-protocol.md](./runs/evidence-gate-10pr-protocol.md).
 > **Cross-language MCP PR Gate (`action.yml`)**: Works on TypeScript/Node, Python, Rust, and Go MCP servers over stdio (newline or `Content-Length`) and Streamable HTTP (`--url`). See [docs/mcp-wiring.md](./docs/mcp-wiring.md).
 > **Sequential Evidence Planner (`se-loop plan-evidence`)**: Given a `git diff`, derives required verification obligations ordered by `risk / cost` and outputs `STOP_NO_ACTION / STOP_VERIFIED / CONTINUE_VERIFY / ABSTAIN_INSUFFICIENT_CONTEXT`. See [runs/dogfood-003-receipt.md](./runs/dogfood-003-receipt.md).
 

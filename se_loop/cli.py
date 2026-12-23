@@ -21,6 +21,15 @@ from .evidence_planner import (
 )
 from .evidence_runner import run_unit_regression_evidence
 from .installer import install_host_adapter
+from .policy_gate import (
+    ENV_HMAC_KEY,
+    PolicyError,
+    evaluate_policy_gate,
+    execute_policy_obligation,
+    load_policy,
+    render_gate_markdown,
+    select_required_obligations,
+)
 from .mcp_wiring import (
     WiringRuntimeError,
     audit_mcp_wiring,
@@ -112,6 +121,42 @@ def main(argv: list[str] | None = None) -> None:
     p_ver.add_argument("--output", required=True, type=pathlib.Path, help="Path to write signed receipt.json")
     p_ver.add_argument("--timeout", default=180.0, type=float, help="Test runner timeout in seconds")
     p_ver.add_argument("command", nargs=argparse.REMAINDER, help="Test command after `--`")
+
+    p_gate = sub.add_parser(
+        "gate",
+        help="Lean 3-part PR Evidence Gate (protected policy x bound execution x readable summary)",
+    )
+    gate_sub = p_gate.add_subparsers(dest="gate_cmd", required=True)
+
+    p_grun = gate_sub.add_parser("run", help="Run a pre-registered policy obligation (no arbitrary command)")
+    p_grun.add_argument("--policy", default="evidence-policy.json", type=pathlib.Path)
+    p_grun.add_argument("--repo", default=".", type=pathlib.Path)
+    p_grun.add_argument("--obligation", required=True, help="Obligation ID from policy JSON")
+    p_grun.add_argument("--expect-sha", default=None, help="Refuse unless repo HEAD resolves to this SHA")
+    p_grun.add_argument("--allow-dirty", action="store_true", help="Explicitly allow running on dirty worktree")
+    p_grun.add_argument("--output", required=True, type=pathlib.Path, help="Write signed receipt JSON")
+
+    p_gchk = gate_sub.add_parser("check", help="Evaluate required policy obligations against receipts")
+    p_gchk.add_argument("--policy", default="evidence-policy.json", type=pathlib.Path)
+    p_gchk.add_argument("--repo", default=".", type=pathlib.Path)
+    p_gchk.add_argument("--base-ref", default=None, help="Diff base ref against HEAD to select triggered obligations")
+    p_gchk.add_argument("--expect-sha", default=None)
+    p_gchk.add_argument("--allow-dirty", action="store_true")
+    p_gchk.add_argument("--receipts-dir", default=None, type=pathlib.Path, help="Directory of *.json receipts")
+    p_gchk.add_argument("--require-signature", action="store_true", help=f"Require valid HMAC via {ENV_HMAC_KEY}")
+    p_gchk.add_argument("--format", default="markdown", choices=["markdown", "json"])
+    p_gchk.add_argument("--summary-file", default=None, type=pathlib.Path, help="Also append Markdown table to file (e.g. $GITHUB_STEP_SUMMARY)")
+
+    p_gauto = gate_sub.add_parser("run-all", help="Execute all triggered policy obligations and render gate summary")
+    p_gauto.add_argument("--policy", default="evidence-policy.json", type=pathlib.Path)
+    p_gauto.add_argument("--repo", default=".", type=pathlib.Path)
+    p_gauto.add_argument("--base-ref", default=None)
+    p_gauto.add_argument("--expect-sha", default=None)
+    p_gauto.add_argument("--allow-dirty", action="store_true")
+    p_gauto.add_argument("--receipts-dir", required=True, type=pathlib.Path)
+    p_gauto.add_argument("--require-signature", action="store_true")
+    p_gauto.add_argument("--format", default="markdown", choices=["markdown", "json"])
+    p_gauto.add_argument("--summary-file", default=None, type=pathlib.Path)
 
     args = parser.parse_args(argv)
     hmac_key = os.getenv("DIST_EVIDENCE_HMAC_KEY") or None
@@ -220,6 +265,78 @@ def main(argv: list[str] | None = None) -> None:
             raise SystemExit(2) from exc
         print(json.dumps(receipt, indent=2, ensure_ascii=False))
         raise SystemExit(0 if receipt["passed"] else 1)
+    elif args.cmd == "gate":
+        gate_hmac = os.getenv(ENV_HMAC_KEY) or None
+        try:
+            policy = load_policy(args.policy)
+            if args.gate_cmd == "run":
+                rec = execute_policy_obligation(
+                    args.repo,
+                    policy,
+                    args.obligation,
+                    expect_sha=args.expect_sha,
+                    allow_dirty=args.allow_dirty,
+                    hmac_key=gate_hmac,
+                )
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                print(json.dumps(rec, indent=2, ensure_ascii=False))
+                raise SystemExit(0 if rec["passed"] else 1)
+
+            if args.gate_cmd == "run-all":
+                args.receipts_dir.mkdir(parents=True, exist_ok=True)
+                pre = evaluate_policy_gate(
+                    args.repo,
+                    policy,
+                    base_ref=args.base_ref,
+                    expect_sha=args.expect_sha,
+                    allow_dirty=args.allow_dirty,
+                    hmac_key=gate_hmac,
+                    require_signature=False,
+                )
+                target_obs = select_required_obligations(policy, pre["changed_paths"])
+                for ob in target_obs:
+                    rec = execute_policy_obligation(
+                        args.repo,
+                        policy,
+                        ob.obligation_id,
+                        expect_sha=args.expect_sha,
+                        allow_dirty=args.allow_dirty,
+                        hmac_key=gate_hmac,
+                    )
+                    (args.receipts_dir / f"{ob.obligation_id}.json").write_text(
+                        json.dumps(rec, indent=2, ensure_ascii=False) + "\n",
+                        encoding="utf-8",
+                    )
+
+            loaded_receipts: list[dict] = []
+            if args.receipts_dir and args.receipts_dir.exists():
+                for fp in sorted(args.receipts_dir.glob("*.json")):
+                    loaded_receipts.append(json.loads(fp.read_text(encoding="utf-8-sig")))
+            result = evaluate_policy_gate(
+                args.repo,
+                policy,
+                base_ref=args.base_ref,
+                receipts=loaded_receipts,
+                expect_sha=args.expect_sha,
+                allow_dirty=args.allow_dirty,
+                hmac_key=gate_hmac,
+                require_signature=args.require_signature,
+            )
+        except (PolicyError, OSError, ValueError) as exc:
+            print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+            raise SystemExit(2) from exc
+
+        md = render_gate_markdown(result)
+        if args.summary_file is not None:
+            args.summary_file.parent.mkdir(parents=True, exist_ok=True)
+            with args.summary_file.open("a", encoding="utf-8") as fh:
+                fh.write(md + "\n")
+        if args.format == "json":
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+        else:
+            print(md, end="")
+        raise SystemExit(0 if result["ok"] else 1)
     else:
         out = install_host_adapter(args.editor, args.target)
 

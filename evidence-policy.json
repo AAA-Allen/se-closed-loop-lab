@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "repo": "AAA-Allen/se-closed-loop-lab",
+  "dependency_files": [
+    "pyproject.toml"
+  ],
+  "obligations": [
+    {
+      "id": "EV_CORE_SUITE",
+      "title": "Core regression suite (zero skipped under verify extras)",
+      "description": "Runs full pytest suite on the checked-out commit.",
+      "always": true,
+      "parser": "pytest",
+      "require_nonzero_tests": true,
+      "command": [
+        "$PYTHON",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_mcp_wiring.py",
+        "tests/test_evidence_planner.py",
+        "tests/test_policy_gate.py",
+        "tests/test_probes.py",
+        "tests/test_se_loop.py",
+        "tests/test_lifecycle_trust.py"
+      ]
+    },
+    {
+      "id": "EV_MCP_WIRING_SELF",
+      "title": "Live MCP wiring check against se-loop-mcp",
+      "description": "Verifies real stdio tools/list schema sanity on se-loop's own MCP server.",
+      "triggers": [
+        "se_loop/mcp_server.py",
+        "se_loop/mcp_wiring.py",
+        "se_loop/cli.py",
+        "action.yml"
+      ],
+      "always": false,
+      "parser": "mcp_wiring",
+      "require_nonzero_tests": false,
+      "command": [
+        "$PYTHON",
+        "-B",
+        "-m",
+        "se_loop.cli",
+        "mcp-wiring",
+        "--server",
+        "se_loop",
+        "--format",
+        "text",
+        "--",
+        "$PYTHON",
+        "-B",
+        "-m",
+        "se_loop.mcp_server"
+      ]
+    }
+  ]
+}
