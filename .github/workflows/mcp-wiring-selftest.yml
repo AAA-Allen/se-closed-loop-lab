@@ -6,7 +6,8 @@ on:
   pull_request:
 
 jobs:
-  test-and-selftest:
+  zero-dep:
+    name: Zero-Dep Core + Action Self-Test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +20,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install dev test runner
+      - name: Install pytest only
         run: python -m pip install --upgrade pip pytest
 
       - name: Run zero-dep unit & cross-language tests
@@ -30,4 +31,47 @@ jobs:
         with:
           server: se_loop
           command: python3 -B -m se_loop.mcp_server
+          format: github
+
+  verify-extras:
+    name: Full Verify Extras (griffe + diff-cover)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install package with dev & verify extras
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev,verify]"
+
+      - name: Run full 33-test suite (zero skipped)
+        run: |
+          python -B -m pytest -v tests/test_mcp_wiring.py tests/test_probes.py tests/test_se_loop.py tests/test_lifecycle_trust.py
+
+  ts-mcp-smoke:
+    name: Real TS MCP Smoke (@modelcontextprotocol/server-everything)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify live official TS MCP server via composite Action
+        uses: ./
+        with:
+          server: everything
+          command: npx -y @modelcontextprotocol/server-everything stdio
+          timeout: "45"
           format: github

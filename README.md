@@ -1,6 +1,41 @@
 # se-loop (`se-closed-loop-lab`)
 
-> **Zero-API closed-loop software engineering primitive** for Agent Harnesses (**Codex**, **Antigravity**, **Claude Code**) — modeled after [OKS](file:///D:/AAA-My-project/OKS/README.md).
+[![mcp-wiring-selftest](https://github.com/AAA-Allen/se-closed-loop-lab/actions/workflows/mcp-wiring-selftest.yml/badge.svg)](https://github.com/AAA-Allen/se-closed-loop-lab/actions/workflows/mcp-wiring-selftest.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+![Runtime Deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
+> **Zero-API, zero-dependency closed-loop engineering primitive & cross-language MCP wiring parity gate** for Agent Harnesses (**Codex**, **Antigravity**, **Claude Code**).
+
+---
+
+## 10-Second Quickstart: `mcp-wiring` PR Gate
+
+Tests pass, yet your Coding Agent still cannot call the new MCP tool because the **live server `tools/list`**, **host allowlist (`config.toml` / `mcp.json`)**, and **frozen `contract.json`** silently drifted out of sync. `mcp-wiring` checks all three deterministically for **TypeScript / Node.js, Python, Rust, and Go** MCP servers (stdio newline, `Content-Length` framed stdio, and Streamable HTTP).
+
+```yaml
+# .github/workflows/mcp-wiring.yml
+- uses: AAA-Allen/se-closed-loop-lab@v0.1.0
+  with:
+    server: my-mcp
+    host: config/mcp.json            # Codex config.toml or Claude/Cursor mcp.json
+    contract: config/mcp-contract.json
+    command: node dist/index.js      # or python mcp_server.py / ./target/release/my-mcp
+    format: github
+```
+
+Or run locally:
+
+```bash
+se-loop mcp-wiring --server my-mcp --host mcp.json --contract contract.json --format text -- node dist/index.js
+```
+
+**Real evidence (not synthetic demos):**
+- Official TS `@modelcontextprotocol/server-everything` (16 tools) rehearsal: [runs/mcp-wiring-ts-rehearsal.md](./runs/mcp-wiring-ts-rehearsal.md)
+- Honest blind test on `sqlite-utils`, `datasette`, `fastmcp`, `modelcontextprotocol/python-sdk` (why we dropped regex bug-guessing for deterministic contract parity): [runs/oss-domain-blindtest.md](./runs/oss-domain-blindtest.md)
+- Full CLI / protocol / error-code reference: [docs/mcp-wiring.md](./docs/mcp-wiring.md)
+
+---
 
 `se-loop` contains **zero LLM API calls** and **zero third-party runtime dependencies**. Your Agent Harness provides reasoning and code editing; `se-loop` enforces **trustworthy evidence integrity, causal blame with abstention, isolated `git worktree` tickets, 6 hardened verification gates (`G1–G5 + G3B`), permanent regression crystallization, and Mode-B OKS `anti-pattern` draft emission**.
 
